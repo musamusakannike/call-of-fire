@@ -1,0 +1,118 @@
+name: Build & Release CALL OF FIRE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Verified GitHub-hosted runners (Dec 2026):
+          # - macos-14 was retired Nov 2026; macos-15 is current standard Apple Silicon (arm64)
+          # - macos-15-intel is current standard Intel (x86_64)
+          # - ubuntu-22.04 is the oldest supported Ubuntu runner (maximum glibc compatibility;
+          #   switch to ubuntu-24.04 after ubuntu-22.04 retirement in April 2027)
+          # - windows-2022 is standard Windows x64
+          - target: macos-arm64
+            os: macos-15
+            artifact: CallOfFire-macos-arm64.zip
+          - target: macos-x86_64
+            os: macos-15-intel
+            artifact: CallOfFire-macos-x86_64.zip
+          - target: windows-x64
+            os: windows-2022
+            artifact: CallOfFire-windows-x64.zip
+          - target: linux-x64
+            os: ubuntu-22.04
+            artifact: CallOfFire-linux-x64.tar.gz
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+
+      - name: Install Linux audio/SDL system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsndfile1 libsdl2-2.0-0 xvfb
+
+      - name: Install pinned Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Fetch Kenney CC0 assets & generate audio/icons
+        run: |
+          python tools/fetch_assets.py
+          python tools/make_music.py
+          python tools/make_sfx.py
+          python tools/make_icon.py
+
+      - name: Run automated test suite
+        run: python -m pytest -v
+
+      - name: Build with PyInstaller
+        run: pyinstaller --clean --noconfirm call_of_fire.spec
+
+      # --- SIGNING & NOTARIZATION HOOK (add secrets when ready) ---
+      # macOS: codesign --deep --force --options runtime --sign "$APPLE_IDENTITY" dist/CallOfFire.app
+      #        xcrun notarytool submit ... --apple-id ... --team-id ... --password ... --wait
+      #        xcrun stapler staple dist/CallOfFire.app
+      # Windows: signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 dist\CallOfFire\CallOfFire.exe
+
+      - name: Package macOS .app archive
+        if: runner.os == 'macOS'
+        run: |
+          cd dist
+          ditto -c -k --sequesterRsrc --keepParent CallOfFire.app "${{ matrix.artifact }}"
+
+      - name: Package Windows zip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/CallOfFire -DestinationPath "dist/${{ matrix.artifact }}"
+
+      - name: Package Linux tar.gz
+        if: runner.os == 'Linux'
+        run: |
+          cd dist
+          tar -czf "${{ matrix.artifact }}" CallOfFire
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/${{ matrix.artifact }}
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Attach binaries to tagged release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

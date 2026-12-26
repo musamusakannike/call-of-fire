@@ -1,0 +1,138 @@
+{
+  "id": "story_04_boss_warden",
+  "name": "1-4: BOSS \u2014 WARDEN MK-IV",
+  "act": 1,
+  "level_index": 4,
+  "objective": "eliminate",
+  "theme": "industrial",
+  "music": "boss",
+  "combat_music": "boss",
+  "par_time": 95,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "WARDEN MK-IV",
+      "text": "INTRUDER DETECTED. ENGAGING THREE-PHASE EXTERMINATION PROTOCOL."
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Watch its radial bursts on phase shifts! Use cover and Overclock!"
+    }
+  ],
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#.....##........##.....#",
+    "#.....##........##.....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#.....##........##.....#",
+    "#.....##........##.....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      3,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 18,
+      "row": 3,
+      "personality": "support",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 70
+    },
+    {
+      "col": 18,
+      "row": 12,
+      "personality": "support",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 70
+    }
+  ],
+  "boss": {
+    "col": 19,
+    "row": 8,
+    "name": "WARDEN MK-IV",
+    "hp": 580,
+    "weapon": "rifle",
+    "sprite": "robot"
+  },
+  "props": [
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 12,
+      "row": 5
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 12,
+      "row": 10
+    },
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 10,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 14,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 3
+    },
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 12
+    },
+    {
+      "kind": "ammo",
+      "col": 12,
+      "row": 2
+    },
+    {
+      "kind": "overclock",
+      "col": 12,
+      "row": 13
+    }
+  ]
+}

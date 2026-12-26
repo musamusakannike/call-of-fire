@@ -1,0 +1,149 @@
+{
+  "id": "story_01_breach",
+  "name": "1-1: PERIMETER BREACH",
+  "act": 1,
+  "level_index": 1,
+  "objective": "eliminate",
+  "theme": "outpost",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 75,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "INTEL",
+      "text": "Act 1: Ashes of Sector 7. Rogue syndicate forces seized the outer relay outpost."
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Breach the yard and neutralize every hostile patrol."
+    }
+  ],
+  "grid": [
+    "##########################",
+    "#........................#",
+    "#......#.................#",
+    "#......#.................#",
+    "#......#......##.........#",
+    "#......#......##.........#",
+    "#......#......##....#....#",
+    "#...................#....#",
+    "#...................#....#",
+    "#...................#....#",
+    "#......#......##....#....#",
+    "#......#......##.........#",
+    "#......#......##.........#",
+    "#......#.................#",
+    "#........................#",
+    "##########################"
+  ],
+  "player_spawns": [
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      11,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 11,
+      "row": 3,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 70
+    },
+    {
+      "col": 11,
+      "row": 12,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "man_brown",
+      "hp": 75
+    },
+    {
+      "col": 18,
+      "row": 4,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 75
+    },
+    {
+      "col": 18,
+      "row": 12,
+      "personality": "support",
+      "weapon": "smg",
+      "sprite": "woman_green",
+      "hp": 75
+    },
+    {
+      "col": 23,
+      "row": 8,
+      "personality": "rusher",
+      "weapon": "rifle",
+      "sprite": "hitman",
+      "hp": 85
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 9,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 17,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 12,
+      "row": 6
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 22,
+      "row": 5
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 10,
+      "row": 13
+    },
+    {
+      "kind": "ammo",
+      "col": 16,
+      "row": 2
+    },
+    {
+      "kind": "grenade",
+      "col": 16,
+      "row": 13
+    }
+  ]
+}

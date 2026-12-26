@@ -1,0 +1,128 @@
+{
+  "id": "story_08_boss_spectre",
+  "name": "2-4: BOSS \u2014 SPECTRE ZERO",
+  "act": 2,
+  "level_index": 8,
+  "objective": "eliminate",
+  "theme": "lab",
+  "music": "boss",
+  "combat_music": "boss",
+  "par_time": 100,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "SPECTRE ZERO",
+      "text": "Your echoes are crude. Let me show you true velocity."
+    }
+  ],
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#......##......##......#",
+    "#......##......##......#",
+    "#......................#",
+    "#......................#",
+    "#..........##..........#",
+    "#..........##..........#",
+    "#......................#",
+    "#......................#",
+    "#......##......##......#",
+    "#......##......##......#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      3,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 19,
+      "row": 3,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "hitman",
+      "hp": 80
+    },
+    {
+      "col": 19,
+      "row": 12,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "hitman",
+      "hp": 80
+    }
+  ],
+  "boss": {
+    "col": 20,
+    "row": 8,
+    "name": "SPECTRE ZERO",
+    "hp": 720,
+    "weapon": "smg",
+    "sprite": "hitman"
+  },
+  "props": [
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 11,
+      "row": 11
+    },
+    {
+      "id": "t1",
+      "kind": "trap",
+      "col": 16,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 2
+    },
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 13
+    },
+    {
+      "kind": "ammo",
+      "col": 18,
+      "row": 6
+    },
+    {
+      "kind": "overclock",
+      "col": 18,
+      "row": 9
+    }
+  ]
+}

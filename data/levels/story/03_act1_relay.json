@@ -1,0 +1,159 @@
+{
+  "id": "story_03_relay",
+  "name": "1-3: RELAY DEFENSE",
+  "act": 1,
+  "level_index": 3,
+  "objective": "hold",
+  "hold_duration": 22,
+  "theme": "outpost",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 70,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Stand inside the green Relay Zone for 22 seconds to finish the uplink!"
+    }
+  ],
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#.....##........##.....#",
+    "#.....##........##.....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#.....##........##.....#",
+    "#.....##........##.....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      12,
+      8
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      11,
+      7
+    ]
+  ],
+  "goal_zone": [
+    12,
+    8,
+    110
+  ],
+  "checkpoints": [
+    [
+      12,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 3,
+      "row": 3,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 80
+    },
+    {
+      "col": 20,
+      "row": 3,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 80
+    },
+    {
+      "col": 3,
+      "row": 12,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "man_brown",
+      "hp": 85
+    },
+    {
+      "col": 20,
+      "row": 12,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "woman_green",
+      "hp": 80
+    },
+    {
+      "col": 12,
+      "row": 2,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 80
+    },
+    {
+      "col": 12,
+      "row": 13,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "zombie",
+      "hp": 85
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 9,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 14,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 5,
+      "row": 8
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 18,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 12,
+      "row": 5
+    },
+    {
+      "kind": "ammo",
+      "col": 12,
+      "row": 10
+    },
+    {
+      "kind": "overclock",
+      "col": 9,
+      "row": 6
+    }
+  ]
+}

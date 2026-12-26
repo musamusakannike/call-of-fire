@@ -1,0 +1,3 @@
+# Python 3.12.x required (tested on Python 3.12.16)
+pygame-ce==2.5.3
+numpy==2.2.3

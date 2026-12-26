@@ -1,0 +1,159 @@
+{
+  "id": "story_09_lockdown",
+  "name": "3-1: FOUNDRY LOCKDOWN",
+  "act": 3,
+  "level_index": 9,
+  "objective": "hold",
+  "hold_duration": 26,
+  "theme": "foundry",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 80,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Act 3: The Crucible Foundry. Override the blast doors by holding the central console!"
+    }
+  ],
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#....##..........##....#",
+    "#....##..........##....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#....##..........##....#",
+    "#....##..........##....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      12,
+      8
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      11,
+      7
+    ]
+  ],
+  "goal_zone": [
+    12,
+    8,
+    115
+  ],
+  "checkpoints": [
+    [
+      12,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 3,
+      "row": 3,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "robot",
+      "hp": 95
+    },
+    {
+      "col": 20,
+      "row": 3,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 95
+    },
+    {
+      "col": 3,
+      "row": 12,
+      "personality": "ambusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 95
+    },
+    {
+      "col": 20,
+      "row": 12,
+      "personality": "support",
+      "weapon": "rocket",
+      "sprite": "robot",
+      "hp": 105
+    },
+    {
+      "col": 12,
+      "row": 2,
+      "personality": "rusher",
+      "weapon": "rifle",
+      "sprite": "man_brown",
+      "hp": 95
+    },
+    {
+      "col": 12,
+      "row": 13,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "zombie",
+      "hp": 100
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 9,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 14,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 7,
+      "row": 8
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 16,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 12,
+      "row": 4
+    },
+    {
+      "kind": "ammo",
+      "col": 12,
+      "row": 11
+    },
+    {
+      "kind": "grenade",
+      "col": 8,
+      "row": 12
+    }
+  ]
+}

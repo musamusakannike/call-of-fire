@@ -1,0 +1,132 @@
+{
+  "id": "story_00_tutorial",
+  "name": "00: BOOT CAMP",
+  "act": 0,
+  "level_index": 0,
+  "objective": "eliminate",
+  "theme": "industrial",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 60,
+  "arena_events": false,
+  "echo_interval": 16,
+  "dialogue": [
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Welcome to CALL OF FIRE. Move with WASD, aim with Mouse, Dash with SPACE."
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Switch weapons with E/1-5, throw Grenades with G, Melee with V, and trigger Overclock with Q."
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Your Echo replays your last 10 seconds to draw fire or hold switches. Clear the target dummies!"
+    }
+  ],
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#.......#..............#",
+    "#.......#..............#",
+    "#.......#......#.......#",
+    "#..............#.......#",
+    "#..............#.......#",
+    "#..............#.......#",
+    "#..............#.......#",
+    "#.......#......#.......#",
+    "#.......#..............#",
+    "#.......#..............#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      10,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 12,
+      "row": 4,
+      "personality": "coward",
+      "weapon": "pistol",
+      "sprite": "man_brown",
+      "hp": 55
+    },
+    {
+      "col": 12,
+      "row": 11,
+      "personality": "support",
+      "weapon": "pistol",
+      "sprite": "man_brown",
+      "hp": 55
+    },
+    {
+      "col": 19,
+      "row": 8,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 65
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 6,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 17,
+      "row": 6
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 17,
+      "row": 10
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "ammo",
+      "col": 6,
+      "row": 5
+    },
+    {
+      "kind": "medkit",
+      "col": 11,
+      "row": 8
+    },
+    {
+      "kind": "overclock",
+      "col": 13,
+      "row": 8
+    }
+  ]
+}

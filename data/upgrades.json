@@ -1,0 +1,10 @@
+[
+  {"id": "dmg_up", "name": "HOLLOW-POINT ROUNDS", "desc": "+20% Weapon Damage", "stat": "damage_mult", "delta": 0.20},
+  {"id": "rof_up", "name": "HAIR TRIGGER", "desc": "+18% Fire Rate", "stat": "fire_rate_mult", "delta": 0.18},
+  {"id": "hp_up", "name": "KEVLAR PLATING", "desc": "+30 Max HP & Full Heal", "stat": "max_hp", "delta": 30.0},
+  {"id": "spd_up", "name": "EXO-SERVOS", "desc": "+14% Move Speed & Faster Dash", "stat": "speed_mult", "delta": 0.14},
+  {"id": "reload_up", "name": "SLEIGHT OF HAND", "desc": "+25% Reload Speed", "stat": "reload_mult", "delta": 0.25},
+  {"id": "vamp", "name": "NANITE SIPHON", "desc": "Heal 6 HP per Kill", "stat": "life_steal", "delta": 6.0},
+  {"id": "grenades", "name": "BANDOLIER", "desc": "+2 Max Grenades & Refill All Ammo", "stat": "grenades", "delta": 2.0},
+  {"id": "overclock_boost", "name": "FLUX CAPACITOR", "desc": "+50% Overclock Charge Now", "stat": "overclock", "delta": 50.0}
+]

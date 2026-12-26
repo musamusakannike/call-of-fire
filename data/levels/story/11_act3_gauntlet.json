@@ -1,0 +1,139 @@
+{
+  "id": "story_11_gauntlet",
+  "name": "3-3: THERMAL ESCAPE",
+  "act": 3,
+  "level_index": 11,
+  "objective": "escape",
+  "theme": "foundry",
+  "music": "combat",
+  "combat_music": "combat",
+  "par_time": 75,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Charges armed! Sprint to the eastern extraction airlock!"
+    }
+  ],
+  "grid": [
+    "############################",
+    "#..........................#",
+    "#................##........#",
+    "#................##........#",
+    "#........##......##........#",
+    "#........##......##........#",
+    "#........##......##........#",
+    "#........##......##........#",
+    "#........##................#",
+    "#........##................#",
+    "#........##......##........#",
+    "#........##......##........#",
+    "#................##........#",
+    "#................##........#",
+    "#..........................#",
+    "############################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "goal_zone": [
+    25,
+    8,
+    86
+  ],
+  "checkpoints": [
+    [
+      14,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 13,
+      "row": 3,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "robot",
+      "hp": 95
+    },
+    {
+      "col": 13,
+      "row": 12,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "hitman",
+      "hp": 95
+    },
+    {
+      "col": 21,
+      "row": 4,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 100
+    },
+    {
+      "col": 21,
+      "row": 12,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 100
+    },
+    {
+      "col": 24,
+      "row": 8,
+      "personality": "ambusher",
+      "weapon": "rocket",
+      "sprite": "robot",
+      "hp": 110
+    }
+  ],
+  "props": [
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 13,
+      "row": 8
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 22,
+      "row": 8
+    },
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 15,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 14,
+      "row": 2
+    },
+    {
+      "kind": "overclock",
+      "col": 14,
+      "row": 13
+    }
+  ]
+}

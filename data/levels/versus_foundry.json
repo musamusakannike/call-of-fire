@@ -1,0 +1,131 @@
+{
+  "id": "versus_foundry",
+  "name": "FOUNDRY YARD",
+  "act": 0,
+  "level_index": 0,
+  "objective": "eliminate",
+  "theme": "foundry",
+  "music": "calm",
+  "combat_music": "combat",
+  "arena_events": true,
+  "grid": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#..........##..........#",
+    "#....##..........##....#",
+    "#....##..........##....#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#......................#",
+    "#....##..........##....#",
+    "#....##..........##....#",
+    "#..........##..........#",
+    "#......................#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      3
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      3,
+      12
+    ]
+  ],
+  "goal_zone": [
+    12,
+    8,
+    95
+  ],
+  "enemies": [
+    {
+      "col": 12,
+      "row": 5,
+      "personality": "rusher",
+      "weapon": "smg"
+    },
+    {
+      "col": 12,
+      "row": 10,
+      "personality": "sniper",
+      "weapon": "rifle"
+    },
+    {
+      "col": 8,
+      "row": 8,
+      "personality": "ambusher",
+      "weapon": "shotgun"
+    },
+    {
+      "col": 16,
+      "row": 8,
+      "personality": "support",
+      "weapon": "rifle"
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 9,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 14,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 12,
+      "row": 6
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 12,
+      "row": 9
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 12,
+      "row": 2
+    },
+    {
+      "kind": "medkit",
+      "col": 12,
+      "row": 13
+    },
+    {
+      "kind": "ammo",
+      "col": 3,
+      "row": 8
+    },
+    {
+      "kind": "ammo",
+      "col": 20,
+      "row": 8
+    },
+    {
+      "kind": "overclock",
+      "col": 12,
+      "row": 8
+    }
+  ]
+}

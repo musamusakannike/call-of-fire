@@ -1,0 +1,53 @@
+{
+  "id": "test_arena",
+  "name": "SECTOR 01 — PROVING GROUNDS",
+  "act": 0,
+  "level_index": 0,
+  "objective": "eliminate",
+  "theme": "industrial",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 60,
+  "arena_events": true,
+  "grid": [
+    "########################",
+    "#......................#",
+    "#..,,,..........,,,....#",
+    "#..,,,...####...,,,....#",
+    "#........#..#..........#",
+    "#....##........##......#",
+    "#......................#",
+    "#..###....,,....###....#",
+    "#..#......,,......#....#",
+    "#.........,,...........#",
+    "#....##........##......#",
+    "#........#..#..........#",
+    "#..,,,...####...,,,....#",
+    "#..,,,..........,,,....#",
+    "#......................#",
+    "########################"
+  ],
+  "player_spawns": [[4, 8], [4, 6], [19, 8], [19, 6]],
+  "enemies": [
+    {"col": 18, "row": 3, "personality": "rusher", "weapon": "smg", "sprite": "hitman"},
+    {"col": 19, "row": 12, "personality": "sniper", "weapon": "rifle", "sprite": "robot"},
+    {"col": 12, "row": 2, "personality": "ambusher", "weapon": "shotgun", "sprite": "man_brown"},
+    {"col": 12, "row": 13, "personality": "support", "weapon": "pistol", "sprite": "woman_green"}
+  ],
+  "props": [
+    {"id": "c1", "kind": "crate", "col": 7, "row": 7},
+    {"id": "c2", "kind": "crate", "col": 15, "row": 7},
+    {"id": "c3", "kind": "crate", "col": 11, "row": 6},
+    {"id": "c4", "kind": "crate", "col": 12, "row": 9},
+    {"id": "b1", "kind": "barrel", "col": 10, "row": 5},
+    {"id": "b2", "kind": "barrel", "col": 14, "row": 11},
+    {"id": "b3", "kind": "barrel", "col": 17, "row": 9},
+    {"id": "t1", "kind": "trap", "col": 11, "row": 8}
+  ],
+  "pickups": [
+    {"kind": "medkit", "col": 6, "row": 2},
+    {"kind": "ammo", "col": 6, "row": 13},
+    {"kind": "grenade", "col": 12, "row": 8},
+    {"kind": "overclock", "col": 15, "row": 9}
+  ]
+}

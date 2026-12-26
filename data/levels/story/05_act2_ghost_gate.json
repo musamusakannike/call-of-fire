@@ -1,0 +1,145 @@
+{
+  "id": "story_05_ghost_gate",
+  "name": "2-1: GHOST GATE",
+  "act": 2,
+  "level_index": 5,
+  "objective": "infiltrate",
+  "theme": "lab",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 80,
+  "arena_events": false,
+  "echo_interval": 12,
+  "dialogue": [
+    {
+      "speaker": "INTEL",
+      "text": "Act 2: Blacksite Labyrinth. The security gate requires weight on the orange Pressure Switch."
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Stand on the switch, wait for your Echo to replicate your position, then dash through the open gate!"
+    }
+  ],
+  "grid": [
+    "##########################",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#.....#......#",
+    "#...........#.....#......#",
+    "#...........#.....#......#",
+    "#.................#......#",
+    "#.................#......#",
+    "#...........#.....#......#",
+    "#...........#.....#......#",
+    "#...........#.....#......#",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#............#",
+    "##########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "goal_zone": [
+    23,
+    8,
+    80
+  ],
+  "checkpoints": [
+    [
+      14,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 9,
+      "row": 3,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "robot",
+      "hp": 80
+    },
+    {
+      "col": 15,
+      "row": 4,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "hitman",
+      "hp": 80
+    },
+    {
+      "col": 15,
+      "row": 12,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "man_brown",
+      "hp": 85
+    },
+    {
+      "col": 22,
+      "row": 5,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 90
+    }
+  ],
+  "props": [
+    {
+      "id": "sw1",
+      "kind": "switch",
+      "col": 8,
+      "row": 8,
+      "target_id": "gate1"
+    },
+    {
+      "id": "gate1",
+      "kind": "door",
+      "col": 12,
+      "row": 7,
+      "locked_by": "sw1",
+      "orientation": "v"
+    },
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 15,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 20,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 6,
+      "row": 13
+    },
+    {
+      "kind": "ammo",
+      "col": 16,
+      "row": 13
+    }
+  ]
+}

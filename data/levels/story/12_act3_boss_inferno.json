@@ -1,0 +1,143 @@
+{
+  "id": "story_12_boss_inferno",
+  "name": "3-4: BOSS \u2014 OVERLORD INFERNO",
+  "act": 3,
+  "level_index": 12,
+  "objective": "eliminate",
+  "theme": "foundry",
+  "music": "boss",
+  "combat_music": "boss",
+  "par_time": 120,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "OVERLORD INFERNO",
+      "text": "THE CRUCIBLE BURNS FOR ETERNITY. FACE YOUR FINAL TRIAL!"
+    },
+    {
+      "speaker": "COMMANDER VEX",
+      "text": "Everything you've learned\u2014Echoes, Overclock, Rockets. Take Inferno down!"
+    }
+  ],
+  "grid": [
+    "##########################",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#.....##..........##.....#",
+    "#.....##..........##.....#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#.....##..........##.....#",
+    "#.....##..........##.....#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "##########################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      3,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 20,
+      "row": 2,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 90
+    },
+    {
+      "col": 20,
+      "row": 13,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "hitman",
+      "hp": 90
+    }
+  ],
+  "boss": {
+    "col": 21,
+    "row": 8,
+    "name": "OVERLORD INFERNO",
+    "hp": 920,
+    "weapon": "rocket",
+    "sprite": "robot"
+  },
+  "props": [
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 12,
+      "row": 4
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 12,
+      "row": 11
+    },
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 10,
+      "row": 8
+    },
+    {
+      "id": "c2",
+      "kind": "crate",
+      "col": 15,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 2
+    },
+    {
+      "kind": "medkit",
+      "col": 4,
+      "row": 13
+    },
+    {
+      "kind": "ammo",
+      "col": 13,
+      "row": 2
+    },
+    {
+      "kind": "ammo",
+      "col": 13,
+      "row": 13
+    },
+    {
+      "kind": "overclock",
+      "col": 13,
+      "row": 8
+    }
+  ]
+}

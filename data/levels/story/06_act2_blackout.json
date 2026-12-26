@@ -1,0 +1,153 @@
+{
+  "id": "story_06_blackout",
+  "name": "2-2: REACTOR BLACKOUT",
+  "act": 2,
+  "level_index": 6,
+  "objective": "eliminate",
+  "theme": "lab",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 85,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "INTEL",
+      "text": "Power grid unstable\u2014expect rolling blackouts and toxic coolant leaks."
+    }
+  ],
+  "grid": [
+    "##########################",
+    "#........................#",
+    "#.................#......#",
+    "#.....#...........#......#",
+    "#.....#...........#......#",
+    "#.....#...........#......#",
+    "#.....#...........#......#",
+    "#.....#...........#......#",
+    "#...........#.....#......#",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#............#",
+    "#...........#............#",
+    "#........................#",
+    "##########################"
+  ],
+  "player_spawns": [
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "checkpoints": [
+    [
+      13,
+      6
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 9,
+      "row": 4,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "zombie",
+      "hp": 85
+    },
+    {
+      "col": 9,
+      "row": 12,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 85
+    },
+    {
+      "col": 15,
+      "row": 3,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 90
+    },
+    {
+      "col": 15,
+      "row": 12,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "woman_green",
+      "hp": 85
+    },
+    {
+      "col": 22,
+      "row": 5,
+      "personality": "rusher",
+      "weapon": "shotgun",
+      "sprite": "robot",
+      "hp": 95
+    },
+    {
+      "col": 22,
+      "row": 12,
+      "personality": "ambusher",
+      "weapon": "rifle",
+      "sprite": "hitman",
+      "hp": 95
+    }
+  ],
+  "props": [
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 10,
+      "row": 8
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 20,
+      "row": 9
+    },
+    {
+      "id": "t1",
+      "kind": "trap",
+      "col": 15,
+      "row": 7
+    },
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 8,
+      "row": 8
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 13,
+      "row": 2
+    },
+    {
+      "kind": "ammo",
+      "col": 13,
+      "row": 13
+    },
+    {
+      "kind": "grenade",
+      "col": 21,
+      "row": 8
+    }
+  ]
+}

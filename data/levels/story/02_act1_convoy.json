@@ -1,0 +1,161 @@
+{
+  "id": "story_02_convoy",
+  "name": "1-2: CONVOY ESCORT",
+  "act": 1,
+  "level_index": 2,
+  "objective": "escort",
+  "theme": "urban",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 85,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "ENG. VANCE",
+      "text": "Stay close to me! I can't cross this roadblock without cover."
+    }
+  ],
+  "grid": [
+    "############################",
+    "#..........................#",
+    "#........##................#",
+    "#........##................#",
+    "#........##................#",
+    "#........##......##........#",
+    "#................##........#",
+    "#................##........#",
+    "#................##........#",
+    "#................##........#",
+    "#........##......##........#",
+    "#........##................#",
+    "#........##................#",
+    "#........##................#",
+    "#..........................#",
+    "############################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "vip": {
+    "col": 4,
+    "row": 8,
+    "waypoints": [
+      [
+        11,
+        8
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        3
+      ],
+      [
+        24,
+        8
+      ]
+    ]
+  },
+  "goal_zone": [
+    24,
+    8,
+    84
+  ],
+  "checkpoints": [
+    [
+      14,
+      8
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 13,
+      "row": 6,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 75
+    },
+    {
+      "col": 15,
+      "row": 12,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 75
+    },
+    {
+      "col": 21,
+      "row": 4,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "man_brown",
+      "hp": 85
+    },
+    {
+      "col": 23,
+      "row": 12,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "woman_green",
+      "hp": 80
+    },
+    {
+      "col": 25,
+      "row": 6,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 85
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 12,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 20,
+      "row": 6
+    },
+    {
+      "id": "t1",
+      "kind": "trap",
+      "col": 15,
+      "row": 4
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 13,
+      "row": 2
+    },
+    {
+      "kind": "ammo",
+      "col": 20,
+      "row": 13
+    }
+  ]
+}

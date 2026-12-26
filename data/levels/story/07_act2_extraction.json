@@ -1,0 +1,155 @@
+{
+  "id": "story_07_extraction",
+  "name": "2-3: DATA COURIER",
+  "act": 2,
+  "level_index": 7,
+  "objective": "escort",
+  "theme": "industrial",
+  "music": "calm",
+  "combat_music": "combat",
+  "par_time": 90,
+  "arena_events": true,
+  "dialogue": [
+    {
+      "speaker": "COURIER",
+      "text": "I have the encrypted core schematics\u2014escort me to the helipad!"
+    }
+  ],
+  "grid": [
+    "############################",
+    "#..........................#",
+    "#.......#...........#......#",
+    "#.......#...........#......#",
+    "#.......#...........#......#",
+    "#.......#...........#......#",
+    "#.......#...........#......#",
+    "#..........................#",
+    "#..........................#",
+    "#.............#............#",
+    "#.............#............#",
+    "#.............#............#",
+    "#.............#............#",
+    "#.............#............#",
+    "#..........................#",
+    "############################"
+  ],
+  "player_spawns": [
+    [
+      3,
+      12
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      4,
+      10
+    ]
+  ],
+  "vip": {
+    "col": 4,
+    "row": 11,
+    "waypoints": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        25,
+        11
+      ]
+    ]
+  },
+  "goal_zone": [
+    25,
+    11,
+    84
+  ],
+  "checkpoints": [
+    [
+      12,
+      5
+    ]
+  ],
+  "enemies": [
+    {
+      "col": 11,
+      "row": 7,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman",
+      "hp": 85
+    },
+    {
+      "col": 16,
+      "row": 4,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot",
+      "hp": 90
+    },
+    {
+      "col": 18,
+      "row": 11,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "man_brown",
+      "hp": 90
+    },
+    {
+      "col": 23,
+      "row": 6,
+      "personality": "support",
+      "weapon": "rifle",
+      "sprite": "woman_green",
+      "hp": 90
+    },
+    {
+      "col": 24,
+      "row": 13,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "robot",
+      "hp": 95
+    }
+  ],
+  "props": [
+    {
+      "id": "c1",
+      "kind": "crate",
+      "col": 12,
+      "row": 8
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 22,
+      "row": 9
+    }
+  ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 12,
+      "row": 3
+    },
+    {
+      "kind": "overclock",
+      "col": 22,
+      "row": 3
+    }
+  ]
+}

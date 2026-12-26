@@ -1,0 +1,102 @@
+{
+  "difficulties": {
+    "Easy": {
+      "reaction_time": 0.55,
+      "aim_error_initial_deg": 18.0,
+      "aim_error_settled_deg": 7.5,
+      "aim_settle_rate": 1.1,
+      "lead_factor": 0.15,
+      "dodge_chance": 0.10,
+      "grenade_chance": 0.06,
+      "mistake_rate": 0.22,
+      "vision_range": 420.0,
+      "vision_fov_deg": 100.0,
+      "hearing_range": 380.0,
+      "fire_burst_pause": 0.55
+    },
+    "Normal": {
+      "reaction_time": 0.32,
+      "aim_error_initial_deg": 11.5,
+      "aim_error_settled_deg": 3.8,
+      "aim_settle_rate": 1.8,
+      "lead_factor": 0.45,
+      "dodge_chance": 0.28,
+      "grenade_chance": 0.18,
+      "mistake_rate": 0.11,
+      "vision_range": 520.0,
+      "vision_fov_deg": 120.0,
+      "hearing_range": 520.0,
+      "fire_burst_pause": 0.32
+    },
+    "Hard": {
+      "reaction_time": 0.18,
+      "aim_error_initial_deg": 7.0,
+      "aim_error_settled_deg": 1.8,
+      "aim_settle_rate": 2.6,
+      "lead_factor": 0.78,
+      "dodge_chance": 0.52,
+      "grenade_chance": 0.32,
+      "mistake_rate": 0.05,
+      "vision_range": 620.0,
+      "vision_fov_deg": 135.0,
+      "hearing_range": 640.0,
+      "fire_burst_pause": 0.18
+    },
+    "Nightmare": {
+      "reaction_time": 0.09,
+      "aim_error_initial_deg": 4.2,
+      "aim_error_settled_deg": 0.9,
+      "aim_settle_rate": 3.5,
+      "lead_factor": 0.95,
+      "dodge_chance": 0.78,
+      "grenade_chance": 0.45,
+      "mistake_rate": 0.02,
+      "vision_range": 700.0,
+      "vision_fov_deg": 150.0,
+      "hearing_range": 740.0,
+      "fire_burst_pause": 0.10
+    }
+  },
+  "personalities": {
+    "rusher": {
+      "preferred_dist": 140.0,
+      "aggression": 1.35,
+      "retreat_hp_frac": 0.15,
+      "flank_bias": 0.35,
+      "cover_bias": 0.20,
+      "suppress_bias": 0.25
+    },
+    "sniper": {
+      "preferred_dist": 430.0,
+      "aggression": 0.85,
+      "retreat_hp_frac": 0.40,
+      "flank_bias": 0.20,
+      "cover_bias": 0.75,
+      "suppress_bias": 0.60
+    },
+    "ambusher": {
+      "preferred_dist": 210.0,
+      "aggression": 1.05,
+      "retreat_hp_frac": 0.28,
+      "flank_bias": 0.85,
+      "cover_bias": 0.65,
+      "suppress_bias": 0.20
+    },
+    "support": {
+      "preferred_dist": 310.0,
+      "aggression": 0.90,
+      "retreat_hp_frac": 0.35,
+      "flank_bias": 0.40,
+      "cover_bias": 0.60,
+      "suppress_bias": 0.85
+    },
+    "coward": {
+      "preferred_dist": 360.0,
+      "aggression": 0.65,
+      "retreat_hp_frac": 0.55,
+      "flank_bias": 0.30,
+      "cover_bias": 0.90,
+      "suppress_bias": 0.45
+    }
+  }
+}

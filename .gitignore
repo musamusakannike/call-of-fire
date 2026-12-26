@@ -5,5 +5,8 @@ build/
 dist/
 assets/.cache/
 assets/kenney/
+mobile/build/
+mobile/.dart_tool/
+mobile/assets/
 .DS_Store
 Thumbs.db

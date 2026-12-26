@@ -115,9 +115,58 @@ jobs:
           name: ${{ matrix.target }}
           path: dist/${{ matrix.artifact }}
 
+  build-android:
+    name: Build (android-apk)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Fetch Kenney assets & sync into mobile/
+        run: |
+          pip install pillow==13.0.0
+          python tools/fetch_assets.py
+          python tools/make_icon.py
+          python tools/sync_mobile_assets.py
+
+      - name: Run Flutter analyze & tests
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build Android Release APK
+        working-directory: mobile
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../CallOfFire-android.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: CallOfFire-android.apk
+
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, build-android]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     steps:

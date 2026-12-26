@@ -12,6 +12,8 @@ All third-party visual and audio assets are from [Kenney.nl](https://kenney.nl) 
 | Input Prompts | UI / Controls | https://kenney.nl/assets/input-prompts | CC0 1.0 Universal (Public Domain) |
 | Crosshair Pack | UI / Reticles | https://kenney.nl/assets/crosshair-pack | CC0 1.0 Universal (Public Domain) |
 | Game Icons | UI / Icons | https://kenney.nl/assets/game-icons | CC0 1.0 Universal (Public Domain) |
+| Game Icons Expansion | UI / Icons | https://kenney.nl/assets/game-icons-expansion | CC0 1.0 Universal (Public Domain) |
+| Mobile Controls | UI / Mobile Touch | https://kenney.nl/assets/mobile-controls | CC0 1.0 Universal (Public Domain) |
 | Kenney Fonts | Fonts | https://kenney.nl/assets/kenney-fonts | CC0 1.0 Universal (Public Domain) |
 | Particle Pack | Effects | https://kenney.nl/assets/particle-pack | CC0 1.0 Universal (Public Domain) |
 | Smoke Particles | Effects | https://kenney.nl/assets/smoke-particles | CC0 1.0 Universal (Public Domain) |

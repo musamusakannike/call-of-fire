@@ -36,6 +36,8 @@ PACKS: list[dict[str, str]] = [
     {"slug": "input-prompts", "name": "Input Prompts", "category": "UI / Controls"},
     {"slug": "crosshair-pack", "name": "Crosshair Pack", "category": "UI / Reticles"},
     {"slug": "game-icons", "name": "Game Icons", "category": "UI / Icons"},
+    {"slug": "game-icons-expansion", "name": "Game Icons Expansion", "category": "UI / Icons"},
+    {"slug": "mobile-controls", "name": "Mobile Controls", "category": "UI / Mobile Touch"},
     {"slug": "kenney-fonts", "name": "Kenney Fonts", "category": "Fonts"},
     {"slug": "particle-pack", "name": "Particle Pack", "category": "Effects"},
     {"slug": "smoke-particles", "name": "Smoke Particles", "category": "Effects"},

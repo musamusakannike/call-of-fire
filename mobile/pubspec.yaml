@@ -1,0 +1,32 @@
+name: call_of_fire_mobile
+description: CALL OF FIRE — Tactical Top-Down Shooter for Mobile (Android)
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/data/levels/
+    - assets/data/levels/story/
+    - assets/sprites/
+    - assets/tiles/
+    - assets/controls/
+  fonts:
+    - family: KenneyFuture
+      fonts:
+        - asset: assets/fonts/KenneyFuture.ttf
+    - family: KenneyNarrow
+      fonts:
+        - asset: assets/fonts/KenneyFutureNarrow.ttf

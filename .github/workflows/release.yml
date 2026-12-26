@@ -69,6 +69,22 @@ jobs:
       - name: Build with PyInstaller
         run: pyinstaller --clean --noconfirm call_of_fire.spec
 
+      - name: Smoke-test packaged macOS .app binary (with Finder -psn flag)
+        if: runner.os == 'macOS'
+        run: |
+          ./dist/CallOfFire.app/Contents/MacOS/CallOfFire -psn_0_12345 --headless --max-frames 15
+
+      - name: Smoke-test packaged Windows binary
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\dist\CallOfFire\CallOfFire.exe --headless --max-frames 15
+
+      - name: Smoke-test packaged Linux binary
+        if: runner.os == 'Linux'
+        run: |
+          ./dist/CallOfFire/CallOfFire --headless --max-frames 15
+
       # --- SIGNING & NOTARIZATION HOOK (add secrets when ready) ---
       # macOS: codesign --deep --force --options runtime --sign "$APPLE_IDENTITY" dist/CallOfFire.app
       #        xcrun notarytool submit ... --apple-id ... --team-id ... --password ... --wait

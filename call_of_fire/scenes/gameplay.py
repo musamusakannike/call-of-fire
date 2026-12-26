@@ -769,6 +769,7 @@ class GameplayScene(Scene):
                 self.proj_pool.active,
                 self.sounds,
                 closed_doors,
+                self.actor_hash,
             )
             if ctrl.want_reload:
                 bot.start_reload()

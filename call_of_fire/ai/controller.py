@@ -120,6 +120,7 @@ class BotController:
         projectiles: list[Any],
         sounds: list[SoundEvent],
         closed_door_rects: list[pygame.FRect] | None = None,
+        actor_hash: Any | None = None,
     ) -> None:
         a = self.actor
         if not a.alive:
@@ -183,7 +184,7 @@ class BotController:
                 self.repath_timer = random.uniform(0.45, 0.85)
                 self.path = astar_path(level_map, (a.x, a.y), goal, max_expansions=320)
                 self.squad.claim(a.id, goal[0], goal[1])
-            self._follow_path(goal, actors)
+            self._follow_path(goal, actors, actor_hash)
         else:
             self.move_x = 0.0
             self.move_y = 0.0
@@ -328,7 +329,7 @@ class BotController:
                         break
         return self.patrol_point
 
-    def _follow_path(self, goal: tuple[float, float], actors: list[Any]) -> None:
+    def _follow_path(self, goal: tuple[float, float], actors: list[Any], actor_hash: Any | None = None) -> None:
         a = self.actor
         while self.path and math.hypot(self.path[0][0] - a.x, self.path[0][1] - a.y) < 34.0:
             self.path.pop(0)
@@ -342,8 +343,9 @@ class BotController:
             return
         mx, my = dx / dist, dy / dist
 
-        # Local avoidance from nearby actors so bots don't stack
-        for other in actors:
+        # Local avoidance from nearby actors via SpatialHash so bots don't stack
+        neighbors = actor_hash.query_radius(a.x, a.y, 56.0) if actor_hash is not None else actors
+        for other in neighbors:
             if not other.alive or other.id == a.id:
                 continue
             odx = a.x - other.x

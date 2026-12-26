@@ -4,7 +4,7 @@
   "act": 2,
   "level_index": 7,
   "objective": "escort",
-  "theme": "industrial",
+  "theme": "house",
   "music": "calm",
   "combat_music": "combat",
   "par_time": 90,
@@ -12,70 +12,52 @@
   "dialogue": [
     {
       "speaker": "COURIER",
-      "text": "I have the encrypted core schematics\u2014escort me to the helipad!"
+      "text": "I have the encrypted core schematics\u2014escort me through the estate to extraction!"
     }
-  ],
-  "grid": [
-    "############################",
-    "#..........................#",
-    "#.......#...........#......#",
-    "#.......#...........#......#",
-    "#.......#...........#......#",
-    "#.......#...........#......#",
-    "#.......#...........#......#",
-    "#..........................#",
-    "#..........................#",
-    "#.............#............#",
-    "#.............#............#",
-    "#.............#............#",
-    "#.............#............#",
-    "#.............#............#",
-    "#..........................#",
-    "############################"
   ],
   "player_spawns": [
     [
-      3,
-      12
+      2,
+      9
     ],
     [
-      3,
-      10
+      2,
+      7
     ],
     [
-      4,
-      12
+      1,
+      9
     ],
     [
-      4,
-      10
+      1,
+      7
     ]
   ],
   "vip": {
-    "col": 4,
-    "row": 11,
+    "col": 2,
+    "row": 8,
     "waypoints": [
       [
-        11,
-        11
+        9,
+        8
       ],
       [
-        11,
+        14,
         4
       ],
       [
-        24,
-        4
+        22,
+        5
       ],
       [
         25,
-        11
+        6
       ]
     ]
   },
   "goal_zone": [
     25,
-    11,
+    6,
     84
   ],
   "checkpoints": [
@@ -87,7 +69,7 @@
   "enemies": [
     {
       "col": 11,
-      "row": 7,
+      "row": 6,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "hitman",
@@ -95,7 +77,7 @@
     },
     {
       "col": 16,
-      "row": 4,
+      "row": 5,
       "personality": "sniper",
       "weapon": "rifle",
       "sprite": "robot",
@@ -110,7 +92,7 @@
       "hp": 90
     },
     {
-      "col": 23,
+      "col": 22,
       "row": 6,
       "personality": "support",
       "weapon": "rifle",
@@ -118,38 +100,205 @@
       "hp": 90
     },
     {
-      "col": 24,
-      "row": 13,
+      "col": 25,
+      "row": 11,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "robot",
       "hp": 95
     }
   ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "kind": "overclock",
+      "col": 21,
+      "row": 11
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=#########-########GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG|===========TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT=DDG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GDD===========###=######|GGG",
+    "GGG===========#CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC=GGG",
+    "GGG|===========CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC#GGG",
+    "GGG###-##############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
   "props": [
     {
-      "id": "c1",
-      "kind": "crate",
-      "col": 12,
-      "row": 8
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 17,
+      "row": 3
     },
     {
       "id": "b1",
       "kind": "barrel",
-      "col": 22,
-      "row": 9
-    }
-  ],
-  "pickups": [
-    {
-      "kind": "medkit",
-      "col": 12,
-      "row": 3
+      "col": 20,
+      "row": 10
     },
     {
-      "kind": "overclock",
-      "col": 22,
-      "row": 3
+      "id": "bush_18_1",
+      "kind": "bush",
+      "col": 18,
+      "row": 1
+    },
+    {
+      "id": "bush_2_11",
+      "kind": "bush_small",
+      "col": 2,
+      "row": 11
+    },
+    {
+      "id": "bush_10_1",
+      "kind": "bush_small",
+      "col": 10,
+      "row": 1
+    },
+    {
+      "id": "bush_2_5",
+      "kind": "bush",
+      "col": 2,
+      "row": 5
+    },
+    {
+      "id": "bush_26_10",
+      "kind": "bush_small",
+      "col": 26,
+      "row": 10
+    },
+    {
+      "id": "furn_18_6",
+      "kind": "table",
+      "col": 18,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_4_9",
+      "kind": "table_cloth",
+      "col": 4,
+      "row": 9,
+      "angle": 0
+    },
+    {
+      "id": "furn_17_10",
+      "kind": "chair",
+      "col": 17,
+      "row": 10,
+      "angle": 0
+    },
+    {
+      "id": "furn_5_7",
+      "kind": "chair_blue",
+      "col": 5,
+      "row": 7,
+      "angle": -14
+    },
+    {
+      "id": "furn_12_6",
+      "kind": "chair_orange",
+      "col": 12,
+      "row": 6,
+      "angle": 12
+    },
+    {
+      "id": "furn_8_8",
+      "kind": "sofa",
+      "col": 8,
+      "row": 8,
+      "angle": 0
+    },
+    {
+      "id": "furn_7_5",
+      "kind": "plant",
+      "col": 7,
+      "row": 5,
+      "angle": 0
+    },
+    {
+      "id": "furn_20_5",
+      "kind": "crate_small",
+      "col": 20,
+      "row": 5,
+      "angle": 0
+    },
+    {
+      "id": "furn_7_11",
+      "kind": "table",
+      "col": 7,
+      "row": 11,
+      "angle": 12
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_wood",
+      "col": 8,
+      "row": 14,
+      "size": 42,
+      "angle": 66.78757627511955
+    },
+    {
+      "tile": "debris_brick",
+      "col": 1,
+      "row": 4,
+      "size": 42,
+      "angle": 69.75853414468621
+    },
+    {
+      "tile": "debris_glass",
+      "col": 26,
+      "row": 8,
+      "size": 42,
+      "angle": 209.9604574989877
+    },
+    {
+      "tile": "rug_green",
+      "col": 4,
+      "row": 6,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_orange",
+      "col": 13,
+      "row": 12,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 9,
+      "row": 4,
+      "size": 92,
+      "angle": 15
     }
   ]
 }

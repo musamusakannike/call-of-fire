@@ -91,7 +91,7 @@ def astar_path(
         raw_pts.append(((node[0] + 0.5) * ts, (node[1] + 0.5) * ts))
         node = came_from[node]
     raw_pts.reverse()
-    if raw_pts:
+    if raw_pts and not level_map.is_solid_tile(*level_map.world_to_tile(*goal_world)):
         raw_pts[-1] = goal_world
 
     return smooth_path(level_map, start_world, raw_pts)

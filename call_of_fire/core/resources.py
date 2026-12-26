@@ -38,24 +38,43 @@ class AssetManager:
 
     # Verified tile filenames in assets/kenney/top-down-shooter/PNG/Tiles/
     TILE_MAP = {
+        # Outdoor terrain
+        "floor_grass": "tile_01.png",
+        "floor_grass_alt": "tile_02.png",
+        "floor_grass_3": "tile_03.png",
+        "floor_grass_4": "tile_04.png",
+        "floor_dirt": "tile_05.png",
+        "floor_dirt_alt": "tile_06.png",
+        "floor_water": "tile_19.png",
+        "floor_road": "tile_32.png",
+        "floor_road_alt": "tile_39.png",
+        # Indoor rooms
         "floor_concrete": "tile_07.png",
         "floor_concrete_alt": "tile_08.png",
         "floor_slate": "tile_09.png",
+        "floor_checker": "tile_10.png",
+        "floor_checker_alt": "tile_11.png",
         "floor_lab": "tile_12.png",
-        "floor_grass": "tile_01.png",
-        "floor_grass_alt": "tile_02.png",
-        "floor_dirt": "tile_05.png",
-        "floor_wood": "tile_42.png",
-        "floor_road": "tile_32.png",
         "floor_terracotta": "tile_13.png",
-        "floor_water": "tile_19.png",
+        "floor_terracotta_alt": "tile_14.png",
+        "floor_wood": "tile_42.png",
+        "floor_wood_alt": "tile_43.png",
+        "floor_wood_3": "tile_44.png",
+        "floor_wood_light": "tile_96.png",
+        "rug_orange": "tile_344.png",
+        "rug_green": "tile_347.png",
+        # Walls & windows
         "wall_steel": "tile_342.png",
         "wall_steel_alt": "tile_367.png",
         "wall_brick": "tile_171.png",
         "wall_bunker": "tile_180.png",
         "wall_pillar": "tile_368.png",
+        "window_v": "tile_435.png",
+        "window_h": "tile_436.png",
+        # Cover, furniture & interactive props
         "crate": "tile_129.png",
         "crate_small": "tile_130.png",
+        "crate_angled": "tile_156.png",
         "barrel_explosive": "tile_198.png",
         "barrel_metal": "tile_317.png",
         "door_h": "tile_468.png",
@@ -64,7 +83,27 @@ class AssetManager:
         "door_energy_v": "tile_435.png",
         "scorch": "tile_320.png",
         "bush": "tile_183.png",
+        "bush_autumn": "tile_185.png",
+        "bush_small": "tile_235.png",
+        "plant": "tile_134.png",
+        "plant_small": "tile_210.png",
         "rock": "tile_237.png",
+        "debris_brick": "tile_289.png",
+        "debris_wood": "tile_266.png",
+        "debris_glass": "tile_264.png",
+        "sofa_green": "tile_448.png",
+        "sofa_dark": "tile_502.png",
+        "chair_green": "tile_450.png",
+        "chair_blue": "tile_451.png",
+        "chair_orange": "tile_477.png",
+        "chair_dark": "tile_505.png",
+        "table_wood": "tile_454.png",
+        "table_round": "tile_506.png",
+        "table_desk": "tile_483.png",
+        "table_cloth": "tile_511.png",
+        "kitchen_counter": "tile_321.png",
+        "kitchen_sink": "tile_323.png",
+        "kitchen_stove": "tile_324.png",
         "switch_off": "tile_317.png",
         "switch_on": "tile_316.png",
     }
@@ -101,6 +140,12 @@ class AssetManager:
 
     def get_tile(self, tile_key: str, size: int = 64) -> pygame.Surface:
         fname = self.TILE_MAP.get(tile_key, "tile_07.png")
+        return self.load_image(
+            f"assets/kenney/top-down-shooter/PNG/Tiles/{fname}", (size, size)
+        )
+
+    def get_tile_by_num(self, num: int, size: int = 64) -> pygame.Surface:
+        fname = f"tile_{num:02d}.png" if num < 100 else f"tile_{num:03d}.png"
         return self.load_image(
             f"assets/kenney/top-down-shooter/PNG/Tiles/{fname}", (size, size)
         )

@@ -25,7 +25,7 @@ from call_of_fire.core.spatial import ObjectPool, SpatialHash
 from call_of_fire.entities.actors import Actor, EchoFrame
 from call_of_fire.entities.effects import Decal, FloatingNumber, Particle, Tracer
 from call_of_fire.entities.projectiles import Grenade, Projectile
-from call_of_fire.entities.props import EscortVIP, Pickup, Prop
+from call_of_fire.entities.props import PROP_DEFAULTS, EscortVIP, Pickup, Prop
 from call_of_fire.levels.arena_events import LivingArenaDirector
 from call_of_fire.levels.map_data import LevelMap, load_level
 from call_of_fire.scenes.base import Scene
@@ -162,24 +162,30 @@ class GameplayScene(Scene):
     def _setup_world(self) -> None:
         ts = self.level_map.tile_size
 
-        # 1. Props
+        # 1. Props (destructible cover, shiftable furniture, barrels, doors, switches, bushes)
         for idx, pd in enumerate(self.level_map.props_data):
-            wx = (pd["col"] + 0.5) * ts
-            wy = (pd["row"] + 0.5) * ts
+            wx = (float(pd["col"]) + 0.5) * ts
+            wy = (float(pd["row"]) + 0.5) * ts
             kind = pd["kind"]
-            hp = 45.0 if kind == "barrel" else (90.0 if kind == "crate" else 9999.0)
-            solid = kind in ("crate", "barrel", "door")
+            d_tile, d_w, d_h, d_hp, d_solid, d_push, d_mass, d_dest = PROP_DEFAULTS.get(
+                kind, PROP_DEFAULTS["crate"]
+            )
             self.props.append(
                 Prop(
                     prop_id=pd.get("id", f"prop_{idx}"),
                     kind=kind,
                     x=wx,
                     y=wy,
-                    w=56.0 if kind != "switch" else 42.0,
-                    h=56.0 if kind != "switch" else 42.0,
-                    hp=hp,
-                    max_hp=hp,
-                    solid=solid,
+                    w=float(pd.get("w", d_w)),
+                    h=float(pd.get("h", d_h)),
+                    hp=float(pd.get("hp", d_hp)),
+                    max_hp=float(pd.get("hp", d_hp)),
+                    solid=bool(pd.get("solid", d_solid)),
+                    pushable=bool(pd.get("pushable", d_push)),
+                    mass=float(pd.get("mass", d_mass)),
+                    destructible=bool(pd.get("destructible", d_dest)),
+                    angle=float(pd.get("angle", 0.0)),
+                    tile_key=str(pd.get("tile", d_tile)),
                     locked_by=pd.get("locked_by", ""),
                     target_id=pd.get("target_id", ""),
                     orientation=pd.get("orientation", "h"),
@@ -580,6 +586,9 @@ class GameplayScene(Scene):
                 if a.respawn_timer <= 0.0:
                     self._respawn_actor(a)
 
+        # Shiftable prop physics (actors pushing chairs/tables/crates/barrels + sliding friction)
+        self._update_shiftable_props(dt)
+
         # Remove dead echoes
         self.actors = [a for a in self.actors if not (a.is_echo and not a.alive)]
 
@@ -969,6 +978,77 @@ class GameplayScene(Scene):
         )
         self.app.audio.play_sfx("melee", (actor.x, actor.y), self._listener_pos(), volume=0.6)
 
+    def _update_shiftable_props(self, dt: float) -> None:
+        """Simulate physical pushing, sliding, wall collisions, and prop-prop bumps for shiftable items."""
+        pushables = [pr for pr in self.props if pr.alive and pr.pushable]
+        if not pushables:
+            return
+
+        # Actors pushing shiftable props when walking into them
+        for pr in pushables:
+            pr_rad = min(pr.w, pr.h) * 0.48
+            for a in self.actor_hash.query_radius(pr.x, pr.y, pr_rad + 26.0):
+                if not a.alive or a.is_echo:
+                    continue
+                dx = pr.x - a.x
+                dy = pr.y - a.y
+                d = math.hypot(dx, dy)
+                min_d = pr_rad + a.radius + 3.0
+                if 0.5 < d < min_d:
+                    nx, ny = dx / d, dy / d
+                    # Only push if actor is moving toward the prop
+                    push_dot = a.vx * nx + a.vy * ny
+                    if push_dot > 15.0:
+                        imp = min(260.0, push_dot * 0.85) / max(0.4, pr.mass)
+                        pr.vx += nx * imp * dt * 14.0
+                        pr.vy += ny * imp * dt * 14.0
+                        # Subtle spin when pushed off-center
+                        pr.angle = (pr.angle + (nx * a.vy - ny * a.vx) * 0.002 * dt) % 360.0
+
+        # Prop-to-prop separation so pushed items shove other shiftable items
+        for i in range(len(pushables)):
+            p1 = pushables[i]
+            r1 = min(p1.w, p1.h) * 0.45
+            for j in range(i + 1, len(pushables)):
+                p2 = pushables[j]
+                r2 = min(p2.w, p2.h) * 0.45
+                dx = p2.x - p1.x
+                dy = p2.y - p1.y
+                d = math.hypot(dx, dy)
+                if 0.5 < d < (r1 + r2):
+                    nx, ny = dx / d, dy / d
+                    overlap = (r1 + r2 - d) * 0.5
+                    p1.x -= nx * overlap
+                    p1.y -= ny * overlap
+                    p2.x += nx * overlap
+                    p2.y += ny * overlap
+                    p2.vx += p1.vx * 0.35
+                    p2.vy += p1.vy * 0.35
+
+        # Fixed solid props (kitchen counters, doors, rocks) that pushables must not clip into
+        fixed_rects = [
+            pygame.FRect(pr.x - pr.w * 0.5, pr.y - pr.h * 0.5, pr.w, pr.h)
+            for pr in self.props
+            if pr.alive and pr.solid and not pr.pushable
+        ]
+
+        drag = math.exp(-7.5 * dt)
+        for pr in pushables:
+            if abs(pr.vx) < 1.5 and abs(pr.vy) < 1.5:
+                pr.vx = 0.0
+                pr.vy = 0.0
+                continue
+            rad = min(pr.w, pr.h) * 0.45
+            nx, ny, hit = self.level_map.resolve_circle(
+                pr.x + pr.vx * dt, pr.y + pr.vy * dt, rad, fixed_rects
+            )
+            pr.x, pr.y = nx, ny
+            if hit:
+                pr.vx *= -0.25
+                pr.vy *= -0.25
+            pr.vx *= drag
+            pr.vy *= drag
+
     def _explode(self, x: float, y: float, radius: float, damage: float, owner: Actor | None, team: int) -> None:
         self.app.audio.play_sfx("explosion", (x, y), self._listener_pos())
         self.sounds.append(SoundEvent(x, y, 850.0, team, "explosion", 0.8))
@@ -991,20 +1071,28 @@ class GameplayScene(Scene):
                 nx, ny = (dx / d, dy / d) if d > 1.0 else (1.0, 0.0)
                 self._damage_actor(a, damage * falloff, owner, nx * 380.0 * falloff, ny * 380.0 * falloff)
 
-        # Damage nearby props (chain-detonate explosive barrels!)
+        # Blast & damage nearby props (shoves shiftable furniture & chain-detonates barrels!)
         for pr in self.props:
-            if not pr.alive or pr.kind not in ("crate", "barrel"):
+            if not pr.alive:
                 continue
-            if math.hypot(pr.x - x, pr.y - y) <= radius + 24.0:
-                self._damage_prop(pr, damage, owner, team)
+            dx, dy = pr.x - x, pr.y - y
+            d = math.hypot(dx, dy)
+            if d <= radius + 36.0:
+                if pr.pushable and d > 1.0:
+                    falloff = max(0.2, 1.0 - d / (radius + 36.0))
+                    imp = 420.0 * falloff / max(0.4, pr.mass)
+                    pr.vx += (dx / d) * imp
+                    pr.vy += (dy / d) * imp
+                if pr.destructible:
+                    self._damage_prop(pr, damage, owner, team)
 
     def _damage_prop(self, pr: Prop, amount: float, attacker: Actor | None, team: int) -> None:
-        if not pr.alive:
+        if not pr.alive or not pr.destructible:
             return
         pr.hp -= amount
         pr.hit_flash = 0.10
         self.app.audio.play_sfx(
-            "impact_metal" if pr.kind == "barrel" else "impact_wood",
+            "impact_metal" if pr.kind in ("barrel", "barrel_metal") else "impact_wood",
             (pr.x, pr.y),
             self._listener_pos(),
             volume=0.55,
@@ -1130,10 +1218,16 @@ class GameplayScene(Scene):
                     hit_prop = True
                     if proj.explosive:
                         self._explode(proj.x, proj.y, proj.blast_radius, proj.damage, actors_by_id.get(proj.owner_id), proj.team)
-                    elif pr.kind in ("crate", "barrel"):
-                        self._damage_prop(pr, proj.damage, actors_by_id.get(proj.owner_id), proj.team)
                     else:
-                        self._spawn_burst(proj.x, proj.y, proj.color, 4, 120.0)
+                        if pr.pushable:
+                            pmag = math.hypot(proj.vx, proj.vy) or 1.0
+                            imp = min(180.0, proj.knockback * 0.65) / max(0.4, pr.mass)
+                            pr.vx += (proj.vx / pmag) * imp
+                            pr.vy += (proj.vy / pmag) * imp
+                        if pr.destructible:
+                            self._damage_prop(pr, proj.damage, actors_by_id.get(proj.owner_id), proj.team)
+                        else:
+                            self._spawn_burst(proj.x, proj.y, proj.color, 4, 120.0)
                     break
             if hit_prop:
                 continue
@@ -1518,30 +1612,38 @@ class GameplayScene(Scene):
             pygame.draw.circle(gs, (120, 255, 140, 180), (rr, rr), rr, 3)
             surface.blit(gs, (vp.left + int(sx) - rr, vp.top + int(sy) - rr))
 
-        # 5. Props
+        # 5. Props (furniture, crates, barrels, counters, doors, switches, traps)
         for pr in self.props:
-            if not pr.alive:
+            if not pr.alive or pr.kind in ("bush", "bush_small"):
                 continue
             sx, sy = cam.world_to_screen(pr.x, pr.y)
             px, py = vp.left + int(sx), vp.top + int(sy)
-            sz = max(12, int(pr.w * cam.zoom))
-            if pr.kind == "crate":
-                tile = self.app.assets.get_tile("crate", sz)
-                surface.blit(tile, (px - sz // 2, py - sz // 2))
-            elif pr.kind == "barrel":
-                tile = self.app.assets.get_tile("barrel_explosive", sz)
-                surface.blit(tile, (px - sz // 2, py - sz // 2))
-            elif pr.kind == "door":
+            if not vp.inflate(96, 96).collidepoint(px, py):
+                continue
+            sz = max(12, int(max(pr.w, pr.h) * cam.zoom))
+            if pr.kind == "door":
                 if not pr.is_open:
                     tk = "door_energy_h" if pr.orientation == "h" else "door_energy_v"
                     tile = self.app.assets.get_tile(tk, sz)
-                    surface.blit(tile, (px - sz // 2, py - sz // 2))
+                    surface.blit(tile, (px - tile.get_width() // 2, py - tile.get_height() // 2))
             elif pr.kind == "switch":
                 col = UI_SUCCESS if pr.pressed else UI_ACCENT
                 pygame.draw.rect(surface, col, (px - sz // 2, py - sz // 2, sz, sz), border_radius=6)
                 pygame.draw.rect(surface, (20, 24, 30), (px - sz // 2, py - sz // 2, sz, sz), 2, border_radius=6)
             elif pr.kind == "trap":
                 pygame.draw.circle(surface, (220, 75, 50) if pr.cooldown <= 0 else (90, 90, 95), (px, py), sz // 3, 3)
+            else:
+                # Subtle floor shadow beneath furniture & shiftable cover
+                sh_r = max(6, int(sz * 0.42))
+                sh_surf = pygame.Surface((sh_r * 2, sh_r * 2), pygame.SRCALPHA)
+                pygame.draw.circle(sh_surf, (0, 0, 0, 52), (sh_r, sh_r), sh_r)
+                surface.blit(sh_surf, (px - sh_r + 3, py - sh_r + 4))
+                tile = self.app.assets.get_tile(pr.tile_key, sz)
+                if abs(pr.angle) > 1.0:
+                    tile = self.app.assets.get_rotated(tile, pr.angle)
+                surface.blit(tile, (px - tile.get_width() // 2, py - tile.get_height() // 2))
+                if pr.hit_flash > 0.0:
+                    pygame.draw.circle(surface, (255, 255, 255), (px, py), max(6, sz // 3), 2)
 
         # 6. Pickups
         for pk in self.pickups:
@@ -1615,6 +1717,18 @@ class GameplayScene(Scene):
                 bx, by = px - bw // 2, py - int(38 * scale)
                 pygame.draw.rect(surface, (18, 22, 28), (bx, by, bw, 5))
                 pygame.draw.rect(surface, UI_DANGER, (bx, by, int(bw * max(0.0, a.hp / a.max_hp)), 5))
+
+        # 8b. Outdoor bush canopies (drawn over actors for foliage cover)
+        for pr in self.props:
+            if not pr.alive or pr.kind not in ("bush", "bush_small"):
+                continue
+            sx, sy = cam.world_to_screen(pr.x, pr.y)
+            px, py = vp.left + int(sx), vp.top + int(sy)
+            if not vp.inflate(96, 96).collidepoint(px, py):
+                continue
+            sz = max(14, int(max(pr.w, pr.h) * cam.zoom))
+            tile = self.app.assets.get_tile(pr.tile_key, sz)
+            surface.blit(tile, (px - tile.get_width() // 2, py - tile.get_height() // 2))
 
         # 9. Tracers, Projectiles, Grenades, Particles
         for tr in self.tracers:

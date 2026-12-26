@@ -1,53 +1,269 @@
 {
   "id": "test_arena",
-  "name": "SECTOR 01 — PROVING GROUNDS",
+  "name": "SECTOR 01 \u2014 SAFEHOUSE YARD",
   "act": 0,
   "level_index": 0,
   "objective": "eliminate",
-  "theme": "industrial",
+  "theme": "house",
   "music": "calm",
   "combat_music": "combat",
   "par_time": 60,
   "arena_events": true,
-  "grid": [
-    "########################",
-    "#......................#",
-    "#..,,,..........,,,....#",
-    "#..,,,...####...,,,....#",
-    "#........#..#..........#",
-    "#....##........##......#",
-    "#......................#",
-    "#..###....,,....###....#",
-    "#..#......,,......#....#",
-    "#.........,,...........#",
-    "#....##........##......#",
-    "#........#..#..........#",
-    "#..,,,...####...,,,....#",
-    "#..,,,..........,,,....#",
-    "#......................#",
-    "########################"
+  "player_spawns": [
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      23,
+      6
+    ]
   ],
-  "player_spawns": [[4, 8], [4, 6], [19, 8], [19, 6]],
   "enemies": [
-    {"col": 18, "row": 3, "personality": "rusher", "weapon": "smg", "sprite": "hitman"},
-    {"col": 19, "row": 12, "personality": "sniper", "weapon": "rifle", "sprite": "robot"},
-    {"col": 12, "row": 2, "personality": "ambusher", "weapon": "shotgun", "sprite": "man_brown"},
-    {"col": 12, "row": 13, "personality": "support", "weapon": "pistol", "sprite": "woman_green"}
-  ],
-  "props": [
-    {"id": "c1", "kind": "crate", "col": 7, "row": 7},
-    {"id": "c2", "kind": "crate", "col": 15, "row": 7},
-    {"id": "c3", "kind": "crate", "col": 11, "row": 6},
-    {"id": "c4", "kind": "crate", "col": 12, "row": 9},
-    {"id": "b1", "kind": "barrel", "col": 10, "row": 5},
-    {"id": "b2", "kind": "barrel", "col": 14, "row": 11},
-    {"id": "b3", "kind": "barrel", "col": 17, "row": 9},
-    {"id": "t1", "kind": "trap", "col": 11, "row": 8}
+    {
+      "col": 8,
+      "row": 5,
+      "personality": "rusher",
+      "weapon": "smg",
+      "sprite": "hitman"
+    },
+    {
+      "col": 17,
+      "row": 5,
+      "personality": "sniper",
+      "weapon": "rifle",
+      "sprite": "robot"
+    },
+    {
+      "col": 17,
+      "row": 11,
+      "personality": "ambusher",
+      "weapon": "shotgun",
+      "sprite": "man_brown"
+    },
+    {
+      "col": 23,
+      "row": 11,
+      "personality": "support",
+      "weapon": "pistol",
+      "sprite": "woman_green"
+    }
   ],
   "pickups": [
-    {"kind": "medkit", "col": 6, "row": 2},
-    {"kind": "ammo", "col": 6, "row": 13},
-    {"kind": "grenade", "col": 12, "row": 8},
-    {"kind": "overclock", "col": 15, "row": 9}
+    {
+      "kind": "medkit",
+      "col": 6,
+      "row": 11
+    },
+    {
+      "kind": "ammo",
+      "col": 10,
+      "row": 4
+    },
+    {
+      "kind": "grenade",
+      "col": 15,
+      "row": 11
+    },
+    {
+      "kind": "overclock",
+      "col": 20,
+      "row": 6
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 10,
+      "row": 9
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 19,
+      "row": 10
+    },
+    {
+      "id": "t1",
+      "kind": "trap",
+      "col": 13,
+      "row": 11
+    },
+    {
+      "id": "bush_24_8",
+      "kind": "bush_small",
+      "col": 24,
+      "row": 8
+    },
+    {
+      "id": "bush_20_1",
+      "kind": "bush",
+      "col": 20,
+      "row": 1
+    },
+    {
+      "id": "bush_6_1",
+      "kind": "bush",
+      "col": 6,
+      "row": 1
+    },
+    {
+      "id": "bush_3_1",
+      "kind": "bush",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "furn_10_8",
+      "kind": "table",
+      "col": 10,
+      "row": 8,
+      "angle": 0
+    },
+    {
+      "id": "furn_8_7",
+      "kind": "table_cloth",
+      "col": 8,
+      "row": 7,
+      "angle": 180
+    },
+    {
+      "id": "furn_16_11",
+      "kind": "chair",
+      "col": 16,
+      "row": 11,
+      "angle": 90
+    },
+    {
+      "id": "furn_16_7",
+      "kind": "chair_blue",
+      "col": 16,
+      "row": 7,
+      "angle": 90
+    },
+    {
+      "id": "furn_20_10",
+      "kind": "chair_orange",
+      "col": 20,
+      "row": 10,
+      "angle": 12
+    },
+    {
+      "id": "furn_18_4",
+      "kind": "sofa",
+      "col": 18,
+      "row": 4,
+      "angle": 0
+    },
+    {
+      "id": "furn_7_10",
+      "kind": "plant",
+      "col": 7,
+      "row": 10,
+      "angle": 90
+    },
+    {
+      "id": "furn_6_3",
+      "kind": "crate_small",
+      "col": 6,
+      "row": 3,
+      "angle": 90
+    },
+    {
+      "id": "furn_6_8",
+      "kind": "table",
+      "col": 6,
+      "row": 8,
+      "angle": 90
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_wood",
+      "col": 12,
+      "row": 14,
+      "size": 42,
+      "angle": 188.82598477320684
+    },
+    {
+      "tile": "debris_brick",
+      "col": 17,
+      "row": 14,
+      "size": 42,
+      "angle": 234.29898745973114
+    },
+    {
+      "tile": "debris_glass",
+      "col": 21,
+      "row": 1,
+      "size": 42,
+      "angle": 261.8036160212519
+    },
+    {
+      "tile": "rug_orange",
+      "col": 9,
+      "row": 8,
+      "size": 92,
+      "angle": 0
+    },
+    {
+      "tile": "rug_green",
+      "col": 9,
+      "row": 12,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 9,
+      "row": 6,
+      "size": 92,
+      "angle": 0
+    }
   ]
 }

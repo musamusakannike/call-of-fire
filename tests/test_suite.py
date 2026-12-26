@@ -34,16 +34,40 @@ from call_of_fire.scenes.title import TitleScene
 
 def test_collisions_and_los() -> None:
     lm = load_level("data/levels/test_arena.json")
-    # Pushing circle placed inside wall at tile (0, 0) must push it out
-    nx, ny, hit = lm.resolve_circle(10.0, 10.0, 18.0)
-    assert hit is True
-    assert nx >= 18.0 and ny >= 18.0
-
-    # LOS blocked by solid wall row 3 cols 9..12
     ts = lm.tile_size
-    assert not lm.has_line_of_sight(10.5 * ts, 2.5 * ts, 10.5 * ts, 5.5 * ts)
-    # LOS clear down open corridor row 6
-    assert lm.has_line_of_sight(2.5 * ts, 6.5 * ts, 10.5 * ts, 6.5 * ts)
+    # Pushing circle placed inside the house's north wall at (8, 2) must push it out
+    nx, ny, hit = lm.resolve_circle(8.5 * ts, 2.5 * ts, 18.0)
+    assert hit is True
+    assert abs(nx - 8.5 * ts) + abs(ny - 2.5 * ts) > 0.1
+
+    # LOS blocked by solid house wall row 2 (between outside grass row 1 and living room row 4)
+    assert not lm.has_line_of_sight(9.5 * ts, 1.5 * ts, 9.5 * ts, 4.5 * ts)
+    # LOS clear through glass window at col 3, row 4 (outside col 2 -> inside col 5)
+    assert lm.has_line_of_sight(2.5 * ts, 4.5 * ts, 5.5 * ts, 4.5 * ts)
+    # LOS clear down open living room
+    assert lm.has_line_of_sight(5.5 * ts, 6.5 * ts, 10.5 * ts, 6.5 * ts)
+
+
+def test_shiftable_props_physics(tmp_path: Path) -> None:
+    app = GameApp(headless=True, save_dir=tmp_path)
+    try:
+        gp = GameplayScene(app, mode="story", level_path="data/levels/test_arena.json", num_players=1)
+        app.replace_scene(gp)
+        pushable = next(pr for pr in gp.props if pr.alive and pr.pushable)
+        start_x, start_y = pushable.x, pushable.y
+        # Position player right next to the shiftable prop moving into it
+        p = gp.players[0]
+        p.x = pushable.x - (pushable.w * 0.5 + p.radius - 2.0)
+        p.y = pushable.y
+        p.vx = 240.0
+        p.vy = 0.0
+        gp.actor_hash.clear()
+        gp.actor_hash.insert(p, p.x, p.y, p.radius)
+        for _ in range(10):
+            gp._update_shiftable_props(FIXED_DT)
+        assert math.hypot(pushable.x - start_x, pushable.y - start_y) > 4.0
+    finally:
+        pygame.quit()
 
 
 def test_spatial_hash_queries() -> None:
@@ -58,8 +82,8 @@ def test_spatial_hash_queries() -> None:
 def test_astar_pathfinding_and_smoothing() -> None:
     lm = load_level("data/levels/test_arena.json")
     ts = lm.tile_size
-    start = (3.5 * ts, 8.5 * ts)
-    goal = (20.5 * ts, 8.5 * ts)
+    start = (2.5 * ts, 8.5 * ts)
+    goal = (18.5 * ts, 10.5 * ts)
     path = astar_path(lm, start, goal)
     assert len(path) >= 1
     assert math.hypot(path[-1][0] - goal[0], path[-1][1] - goal[1]) < 4.0

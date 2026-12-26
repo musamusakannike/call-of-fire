@@ -15,24 +15,6 @@
       "text": "Power grid unstable\u2014expect rolling blackouts and toxic coolant leaks."
     }
   ],
-  "grid": [
-    "##########################",
-    "#........................#",
-    "#.................#......#",
-    "#.....#...........#......#",
-    "#.....#...........#......#",
-    "#.....#...........#......#",
-    "#.....#...........#......#",
-    "#.....#...........#......#",
-    "#...........#.....#......#",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#............#",
-    "#........................#",
-    "##########################"
-  ],
   "player_spawns": [
     [
       2,
@@ -47,13 +29,13 @@
       10
     ],
     [
-      4,
+      1,
       8
     ]
   ],
   "checkpoints": [
     [
-      13,
+      10,
       6
     ]
   ],
@@ -68,30 +50,30 @@
     },
     {
       "col": 9,
-      "row": 12,
+      "row": 11,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "hitman",
       "hp": 85
     },
     {
-      "col": 15,
-      "row": 3,
+      "col": 16,
+      "row": 5,
       "personality": "sniper",
       "weapon": "rifle",
       "sprite": "robot",
       "hp": 90
     },
     {
-      "col": 15,
-      "row": 12,
+      "col": 16,
+      "row": 11,
       "personality": "support",
       "weapon": "rifle",
       "sprite": "woman_green",
       "hp": 85
     },
     {
-      "col": 22,
+      "col": 23,
       "row": 5,
       "personality": "rusher",
       "weapon": "shotgun",
@@ -99,15 +81,68 @@
       "hp": 95
     },
     {
-      "col": 22,
-      "row": 12,
+      "col": 23,
+      "row": 11,
       "personality": "ambusher",
       "weapon": "rifle",
       "sprite": "hitman",
       "hp": 95
     }
   ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "kind": "ammo",
+      "col": 11,
+      "row": 12
+    },
+    {
+      "kind": "grenade",
+      "col": 20,
+      "row": 10
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#LLLLLLLL#GGG",
+    "GGG#=========#LLLLLLLL=GGG",
+    "GGG|==========LLLLLLLL#GGG",
+    "GGG#=========#LLLLLLLL#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
   "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
     {
       "id": "b1",
       "kind": "barrel",
@@ -115,39 +150,141 @@
       "row": 8
     },
     {
-      "id": "b2",
-      "kind": "barrel",
-      "col": 20,
+      "id": "t1",
+      "kind": "trap",
+      "col": 17,
       "row": 9
     },
     {
-      "id": "t1",
-      "kind": "trap",
-      "col": 15,
+      "id": "bush_8_1",
+      "kind": "bush_small",
+      "col": 8,
+      "row": 1
+    },
+    {
+      "id": "bush_2_12",
+      "kind": "bush_small",
+      "col": 2,
+      "row": 12
+    },
+    {
+      "id": "bush_10_14",
+      "kind": "bush",
+      "col": 10,
+      "row": 14
+    },
+    {
+      "id": "bush_23_7",
+      "kind": "bush_small",
+      "col": 23,
       "row": 7
     },
     {
-      "id": "c1",
+      "id": "furn_11_10",
+      "kind": "desk",
+      "col": 11,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_16_7",
+      "kind": "chair_blue",
+      "col": 16,
+      "row": 7,
+      "angle": 0
+    },
+    {
+      "id": "furn_15_11",
       "kind": "crate",
-      "col": 8,
-      "row": 8
+      "col": 15,
+      "row": 11,
+      "angle": 180
+    },
+    {
+      "id": "furn_11_6",
+      "kind": "plant",
+      "col": 11,
+      "row": 6,
+      "angle": 12
+    },
+    {
+      "id": "furn_6_5",
+      "kind": "barrel_metal",
+      "col": 6,
+      "row": 5,
+      "angle": 180
+    },
+    {
+      "id": "furn_7_9",
+      "kind": "sofa_dark",
+      "col": 7,
+      "row": 9,
+      "angle": 180
+    },
+    {
+      "id": "furn_18_5",
+      "kind": "desk",
+      "col": 18,
+      "row": 5,
+      "angle": -14
+    },
+    {
+      "id": "furn_21_10",
+      "kind": "chair_blue",
+      "col": 21,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_9_5",
+      "kind": "crate",
+      "col": 9,
+      "row": 5,
+      "angle": -14
     }
   ],
-  "pickups": [
+  "decor": [
     {
-      "kind": "medkit",
-      "col": 13,
-      "row": 2
+      "tile": "debris_wood",
+      "col": 7,
+      "row": 14,
+      "size": 42,
+      "angle": 148.96545268111407
     },
     {
-      "kind": "ammo",
-      "col": 13,
-      "row": 13
+      "tile": "debris_wood",
+      "col": 4,
+      "row": 1,
+      "size": 42,
+      "angle": 253.5773772042524
     },
     {
-      "kind": "grenade",
-      "col": 21,
-      "row": 8
+      "tile": "debris_wood",
+      "col": 15,
+      "row": 14,
+      "size": 42,
+      "angle": 352.0747310248543
+    },
+    {
+      "tile": "rug_orange",
+      "col": 9,
+      "row": 10,
+      "size": 92,
+      "angle": 0
+    },
+    {
+      "tile": "rug_orange",
+      "col": 7,
+      "row": 5,
+      "size": 92,
+      "angle": 90
+    },
+    {
+      "tile": "rug_orange",
+      "col": 4,
+      "row": 5,
+      "size": 92,
+      "angle": -18
     }
   ]
 }

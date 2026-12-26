@@ -12,42 +12,24 @@
   "dialogue": [
     {
       "speaker": "COMMANDER VEX",
-      "text": "Charges armed! Sprint to the eastern extraction airlock!"
+      "text": "Charges armed! Fight out of the house and reach the eastern extraction clearing!"
     }
-  ],
-  "grid": [
-    "############################",
-    "#..........................#",
-    "#................##........#",
-    "#................##........#",
-    "#........##......##........#",
-    "#........##......##........#",
-    "#........##......##........#",
-    "#........##......##........#",
-    "#........##................#",
-    "#........##................#",
-    "#........##......##........#",
-    "#........##......##........#",
-    "#................##........#",
-    "#................##........#",
-    "#..........................#",
-    "############################"
   ],
   "player_spawns": [
     [
-      3,
+      2,
       8
     ],
     [
-      3,
+      2,
       6
     ],
     [
-      3,
+      2,
       10
     ],
     [
-      4,
+      1,
       8
     ]
   ],
@@ -58,38 +40,38 @@
   ],
   "checkpoints": [
     [
-      14,
+      12,
       8
     ]
   ],
   "enemies": [
     {
-      "col": 13,
-      "row": 3,
+      "col": 10,
+      "row": 5,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "robot",
       "hp": 95
     },
     {
-      "col": 13,
-      "row": 12,
+      "col": 10,
+      "row": 11,
       "personality": "rusher",
       "weapon": "shotgun",
       "sprite": "hitman",
       "hp": 95
     },
     {
-      "col": 21,
-      "row": 4,
+      "col": 19,
+      "row": 5,
       "personality": "sniper",
       "weapon": "rifle",
       "sprite": "robot",
       "hp": 100
     },
     {
-      "col": 21,
-      "row": 12,
+      "col": 19,
+      "row": 11,
       "personality": "support",
       "weapon": "rifle",
       "sprite": "robot",
@@ -97,43 +79,210 @@
     },
     {
       "col": 24,
-      "row": 8,
+      "row": 10,
       "personality": "ambusher",
       "weapon": "rocket",
       "sprite": "robot",
       "hp": 110
     }
   ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "kind": "overclock",
+      "col": 17,
+      "row": 12
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=#########-########GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG|===========TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT=DDG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GDD===========###=######|GGG",
+    "GGG===========#CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC=GGG",
+    "GGG|===========CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC#GGG",
+    "GGG###-##############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
   "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 17,
+      "row": 3
+    },
     {
       "id": "b1",
       "kind": "barrel",
-      "col": 13,
-      "row": 8
+      "col": 12,
+      "row": 6
     },
     {
       "id": "b2",
       "kind": "barrel",
-      "col": 22,
-      "row": 8
+      "col": 21,
+      "row": 6
     },
     {
-      "id": "c1",
+      "id": "bush_1_9",
+      "kind": "bush_small",
+      "col": 1,
+      "row": 9
+    },
+    {
+      "id": "bush_18_1",
+      "kind": "bush_small",
+      "col": 18,
+      "row": 1
+    },
+    {
+      "id": "bush_1_13",
+      "kind": "bush_small",
+      "col": 1,
+      "row": 13
+    },
+    {
+      "id": "bush_12_14",
+      "kind": "bush_small",
+      "col": 12,
+      "row": 14
+    },
+    {
+      "id": "bush_24_1",
+      "kind": "bush_small",
+      "col": 24,
+      "row": 1
+    },
+    {
+      "id": "furn_6_3",
       "kind": "crate",
-      "col": 15,
-      "row": 8
+      "col": 6,
+      "row": 3,
+      "angle": 180
+    },
+    {
+      "id": "furn_19_4",
+      "kind": "crate_small",
+      "col": 19,
+      "row": 4,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_6",
+      "kind": "table_round",
+      "col": 6,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_23_10",
+      "kind": "chair_orange",
+      "col": 23,
+      "row": 10,
+      "angle": -14
+    },
+    {
+      "id": "furn_18_10",
+      "kind": "desk",
+      "col": 18,
+      "row": 10,
+      "angle": 90
+    },
+    {
+      "id": "furn_12_7",
+      "kind": "barrel_metal",
+      "col": 12,
+      "row": 7,
+      "angle": 180
+    },
+    {
+      "id": "furn_9_8",
+      "kind": "plant",
+      "col": 9,
+      "row": 8,
+      "angle": 90
+    },
+    {
+      "id": "furn_18_6",
+      "kind": "crate",
+      "col": 18,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_21_11",
+      "kind": "crate_small",
+      "col": 21,
+      "row": 11,
+      "angle": -14
     }
   ],
-  "pickups": [
+  "decor": [
     {
-      "kind": "medkit",
-      "col": 14,
-      "row": 2
+      "tile": "debris_glass",
+      "col": 24,
+      "row": 14,
+      "size": 42,
+      "angle": 73.75939250736533
     },
     {
-      "kind": "overclock",
-      "col": 14,
-      "row": 13
+      "tile": "debris_wood",
+      "col": 1,
+      "row": 4,
+      "size": 42,
+      "angle": 311.04212723734753
+    },
+    {
+      "tile": "debris_brick",
+      "col": 17,
+      "row": 14,
+      "size": 42,
+      "angle": 285.9244105752967
+    },
+    {
+      "tile": "rug_green",
+      "col": 4,
+      "row": 4,
+      "size": 92,
+      "angle": 0
+    },
+    {
+      "tile": "rug_orange",
+      "col": 5,
+      "row": 12,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 13,
+      "row": 8,
+      "size": 92,
+      "angle": -18
     }
   ]
 }

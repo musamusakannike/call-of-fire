@@ -38,14 +38,20 @@ class LevelMap:
         self.height = self.rows * self.tile_size
 
         # Tile codes:
-        # '#' = solid wall, '.' = floor, ',' = alt floor, 'W' = water (blocks movement, bullets pass)
+        # '#' = solid opaque wall
+        # '|' / '-' = glass window (blocks movement, transparent to LOS & bullets)
+        # 'W' = water (blocks movement, transparent to LOS & bullets)
+        # 'G' = lush outdoor grass, 'D' = dirt path, 'R' = road/asphalt
+        # '=' = warm wood planks (house interior), 'T' = checkered tile (kitchen/hall)
+        # 'C' = terracotta tile, 'L' = lab tile, '.' / ',' = theme default floor
         self.grid: list[list[str]] = [list(r) for r in grid_rows]
         self.solid_mask: list[list[bool]] = [
-            [ch in ("#", "W") for ch in row] for row in self.grid
+            [ch in ("#", "W", "|", "-") for ch in row] for row in self.grid
         ]
         self.opaque_mask: list[list[bool]] = [
             [ch == "#" for ch in row] for row in self.grid
         ]
+        self.decor_data: list[dict[str, Any]] = list(data.get("decor", []))
 
         self.player_spawns: list[tuple[float, float]] = [
             self._tile_to_world(p[0], p[1]) for p in data.get("player_spawns", [[2, 2]])
@@ -89,51 +95,141 @@ class LevelMap:
         return self.opaque_mask[row][col]
 
     def build_surface(self, assets: AssetManager) -> pygame.Surface:
-        """Pre-render static floor and wall tiles onto a single surface for 60+ FPS."""
+        """Pre-render multi-terrain floors, seamless architectural walls, windows, and decor."""
         surf = pygame.Surface((self.width, self.height))
         if pygame.display.get_surface() is not None:
             surf = surf.convert()
 
-        theme_tiles = {
-            "industrial": ("floor_concrete", "floor_concrete_alt", "wall_steel", "wall_steel_alt"),
-            "outpost": ("floor_dirt", "floor_grass", "wall_bunker", "wall_brick"),
-            "lab": ("floor_lab", "floor_slate", "wall_steel", "wall_pillar"),
-            "urban": ("floor_road", "floor_concrete", "wall_brick", "wall_steel"),
-            "foundry": ("floor_terracotta", "floor_slate", "wall_brick", "wall_pillar"),
-        }
-        f1_k, f2_k, w1_k, w2_k = theme_tiles.get(self.theme, theme_tiles["industrial"])
-        f1 = assets.get_tile(f1_k, self.tile_size)
-        f2 = assets.get_tile(f2_k, self.tile_size)
-        w1 = assets.get_tile(w1_k, self.tile_size)
-        w2 = assets.get_tile(w2_k, self.tile_size)
-        water = assets.get_tile("floor_water", self.tile_size)
-        wood = assets.get_tile("floor_wood", self.tile_size)
-
         ts = self.tile_size
+        grass_tiles = [
+            assets.get_tile("floor_grass", ts),
+            assets.get_tile("floor_grass_alt", ts),
+            assets.get_tile("floor_grass_3", ts),
+            assets.get_tile("floor_grass_4", ts),
+        ]
+        dirt_tiles = [assets.get_tile("floor_dirt", ts), assets.get_tile("floor_dirt_alt", ts)]
+        wood_tiles = [
+            assets.get_tile("floor_wood", ts),
+            assets.get_tile("floor_wood_alt", ts),
+            assets.get_tile("floor_wood_3", ts),
+        ]
+        checker_tiles = [assets.get_tile("floor_checker", ts), assets.get_tile("floor_checker_alt", ts)]
+        terra_tiles = [assets.get_tile("floor_terracotta", ts), assets.get_tile("floor_terracotta_alt", ts)]
+        road_tiles = [assets.get_tile("floor_road", ts), assets.get_tile("floor_road_alt", ts)]
+        lab_tile = assets.get_tile("floor_lab", ts)
+        slate_tile = assets.get_tile("floor_slate", ts)
+        water_tile = assets.get_tile("floor_water", ts)
+        win_v = assets.get_tile("window_v", ts)
+        win_h = assets.get_tile("window_h", ts)
+
+        # Theme default floor (for '.' and ',') and wall trim palette
+        theme_defaults = {
+            "house": (wood_tiles, checker_tiles, (226, 108, 30), (68, 72, 78)),
+            "outpost": (grass_tiles, dirt_tiles, (186, 126, 68), (64, 68, 74)),
+            "urban": (road_tiles, wood_tiles, (226, 108, 30), (62, 66, 72)),
+            "industrial": (wood_tiles, terra_tiles, (226, 108, 30), (66, 70, 76)),
+            "lab": (checker_tiles, [lab_tile, slate_tile], (115, 165, 190), (54, 62, 72)),
+            "foundry": (terra_tiles, road_tiles, (215, 92, 36), (56, 58, 64)),
+        }
+        def_f1, def_f2, trim_col, wall_top = theme_defaults.get(
+            self.theme, theme_defaults["house"]
+        )
+
+        # Pass 1: Draw all floor tiles (also beneath windows & walls for clean edges)
         for r in range(self.rows):
             for c in range(self.cols):
                 ch = self.grid[r][c]
                 pos = (c * ts, r * ts)
-                if ch == "#":
-                    tile = w2 if ((r + c) % 5 == 0) else w1
-                    surf.blit(tile, pos)
-                elif ch == "W":
-                    surf.blit(water, pos)
+                h = (r * 31 + c * 17) & 0xFF
+                if ch == "G":
+                    surf.blit(grass_tiles[h % len(grass_tiles)], pos)
+                elif ch == "D":
+                    surf.blit(dirt_tiles[h % len(dirt_tiles)], pos)
                 elif ch == "=":
-                    surf.blit(wood, pos)
+                    surf.blit(wood_tiles[h % len(wood_tiles)], pos)
+                elif ch == "T":
+                    surf.blit(checker_tiles[h % len(checker_tiles)], pos)
+                elif ch == "C":
+                    surf.blit(terra_tiles[h % len(terra_tiles)], pos)
+                elif ch == "R":
+                    surf.blit(road_tiles[h % len(road_tiles)], pos)
+                elif ch == "L":
+                    surf.blit(lab_tile, pos)
+                elif ch == "W":
+                    surf.blit(water_tile, pos)
                 elif ch == ",":
-                    surf.blit(f2, pos)
+                    surf.blit(def_f2[h % len(def_f2)], pos)
+                elif ch in ("|", "-"):
+                    # Put interior wood/grass beneath window frame
+                    surf.blit(wood_tiles[0], pos)
+                    surf.blit(win_v if ch == "|" else win_h, pos)
                 else:
-                    tile = f2 if ((r * 7 + c * 13) % 9 == 0) else f1
-                    surf.blit(tile, pos)
+                    surf.blit(def_f1[h % len(def_f1)], pos)
 
-        # Subtle tactical grid lines + wall drop shadows
-        shadow = pygame.Surface((ts, 10), pygame.SRCALPHA)
-        shadow.fill((0, 0, 0, 75))
-        for r in range(self.rows - 1):
+        # Pass 2: Seamless connected architectural walls (matches Kenney sample house look!)
+        outline_col = (34, 30, 32)
+        trim_w = max(8, ts // 8)
+        for r in range(self.rows):
             for c in range(self.cols):
-                if self.grid[r][c] == "#" and self.grid[r + 1][c] != "#":
-                    surf.blit(shadow, (c * ts, (r + 1) * ts))
+                if self.grid[r][c] != "#":
+                    continue
+                x, y = c * ts, r * ts
+                n_w = self.is_opaque_tile(c, r - 1) if r > 0 else True
+                s_w = self.is_opaque_tile(c, r + 1) if r < self.rows - 1 else True
+                w_w = self.is_opaque_tile(c - 1, r) if c > 0 else True
+                e_w = self.is_opaque_tile(c + 1, r) if c < self.cols - 1 else True
+
+                # Fill wall cap
+                pygame.draw.rect(surf, wall_top, (x, y, ts, ts))
+                # Draw colored trim along every exposed face (non-wall neighbor)
+                if not n_w:
+                    pygame.draw.rect(surf, trim_col, (x, y, ts, trim_w))
+                    pygame.draw.line(surf, outline_col, (x, y), (x + ts, y), 2)
+                if not s_w:
+                    pygame.draw.rect(surf, trim_col, (x, y + ts - trim_w, ts, trim_w))
+                    pygame.draw.line(surf, outline_col, (x, y + ts - 1), (x + ts, y + ts - 1), 2)
+                if not w_w:
+                    pygame.draw.rect(surf, trim_col, (x, y, trim_w, ts))
+                    pygame.draw.line(surf, outline_col, (x, y), (x, y + ts), 2)
+                if not e_w:
+                    pygame.draw.rect(surf, trim_col, (x + ts - trim_w, y, trim_w, ts))
+                    pygame.draw.line(surf, outline_col, (x + ts - 1, y), (x + ts - 1, y + ts), 2)
+
+                # Fill inner corner pips where two adjacent orthogonal neighbors are walls
+                # but the diagonal neighbor is open (clean architectural miters)
+                if n_w and w_w and r > 0 and c > 0 and not self.is_opaque_tile(c - 1, r - 1):
+                    pygame.draw.rect(surf, trim_col, (x, y, trim_w, trim_w))
+                if n_w and e_w and r > 0 and c < self.cols - 1 and not self.is_opaque_tile(c + 1, r - 1):
+                    pygame.draw.rect(surf, trim_col, (x + ts - trim_w, y, trim_w, trim_w))
+                if s_w and w_w and r < self.rows - 1 and c > 0 and not self.is_opaque_tile(c - 1, r + 1):
+                    pygame.draw.rect(surf, trim_col, (x, y + ts - trim_w, trim_w, trim_w))
+                if s_w and e_w and r < self.rows - 1 and c < self.cols - 1 and not self.is_opaque_tile(c + 1, r + 1):
+                    pygame.draw.rect(surf, trim_col, (x + ts - trim_w, y + ts - trim_w, trim_w, trim_w))
+
+        # Pass 3: Soft wall drop shadows on floor tiles below/right of walls
+        shadow_s = pygame.Surface((ts, 12), pygame.SRCALPHA)
+        shadow_s.fill((0, 0, 0, 62))
+        shadow_e = pygame.Surface((10, ts), pygame.SRCALPHA)
+        shadow_e.fill((0, 0, 0, 42))
+        for r in range(self.rows):
+            for c in range(self.cols):
+                if self.grid[r][c] == "#":
+                    if r + 1 < self.rows and self.grid[r + 1][c] != "#":
+                        surf.blit(shadow_s, (c * ts, (r + 1) * ts))
+                    if c + 1 < self.cols and self.grid[r][c + 1] != "#":
+                        surf.blit(shadow_e, ((c + 1) * ts, r * ts))
+
+        # Pass 4: Non-blocking ground decor (rugs, debris, foliage accents)
+        for dec in self.decor_data:
+            tk = dec.get("tile", "rug_orange")
+            sz = int(dec.get("size", ts))
+            ang = float(dec.get("angle", 0.0))
+            spr = assets.get_tile(tk, sz)
+            if abs(ang) > 0.5:
+                spr = pygame.transform.rotate(spr, -ang)
+            wx = int((float(dec["col"]) + 0.5) * ts)
+            wy = int((float(dec["row"]) + 0.5) * ts)
+            surf.blit(spr, (wx - spr.get_width() // 2, wy - spr.get_height() // 2))
 
         self.surface = surf
         return surf

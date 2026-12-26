@@ -1,10 +1,10 @@
 {
   "id": "story_01_breach",
-  "name": "1-1: PERIMETER BREACH",
+  "name": "1-1: SAFEHOUSE BREACH",
   "act": 1,
   "level_index": 1,
   "objective": "eliminate",
-  "theme": "outpost",
+  "theme": "house",
   "music": "calm",
   "combat_music": "combat",
   "par_time": 75,
@@ -12,30 +12,12 @@
   "dialogue": [
     {
       "speaker": "INTEL",
-      "text": "Act 1: Ashes of Sector 7. Rogue syndicate forces seized the outer relay outpost."
+      "text": "Act 1: Ashes of Sector 7. Syndicate gunmen fortified the wooded safehouse."
     },
     {
       "speaker": "COMMANDER VEX",
-      "text": "Breach the yard and neutralize every hostile patrol."
+      "text": "Flank through the grass yard or breach through the windows\u2014clear every room."
     }
-  ],
-  "grid": [
-    "##########################",
-    "#........................#",
-    "#......#.................#",
-    "#......#.................#",
-    "#......#......##.........#",
-    "#......#......##.........#",
-    "#......#......##....#....#",
-    "#...................#....#",
-    "#...................#....#",
-    "#...................#....#",
-    "#......#......##....#....#",
-    "#......#......##.........#",
-    "#......#......##.........#",
-    "#......#.................#",
-    "#........................#",
-    "##########################"
   ],
   "player_spawns": [
     [
@@ -51,28 +33,28 @@
       10
     ],
     [
-      4,
+      1,
       8
     ]
   ],
   "checkpoints": [
     [
-      11,
+      10,
       8
     ]
   ],
   "enemies": [
     {
-      "col": 11,
-      "row": 3,
+      "col": 8,
+      "row": 4,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "hitman",
       "hp": 70
     },
     {
-      "col": 11,
-      "row": 12,
+      "col": 9,
+      "row": 11,
       "personality": "ambusher",
       "weapon": "shotgun",
       "sprite": "man_brown",
@@ -80,7 +62,7 @@
     },
     {
       "col": 18,
-      "row": 4,
+      "row": 5,
       "personality": "sniper",
       "weapon": "rifle",
       "sprite": "robot",
@@ -88,7 +70,7 @@
     },
     {
       "col": 18,
-      "row": 12,
+      "row": 11,
       "personality": "support",
       "weapon": "smg",
       "sprite": "woman_green",
@@ -103,47 +85,202 @@
       "hp": 85
     }
   ],
-  "props": [
+  "pickups": [
     {
-      "id": "c1",
-      "kind": "crate",
-      "col": 9,
-      "row": 8
+      "kind": "medkit",
+      "col": 10,
+      "row": 12
     },
     {
-      "id": "c2",
-      "kind": "crate",
-      "col": 17,
-      "row": 8
+      "kind": "ammo",
+      "col": 15,
+      "row": 5
+    },
+    {
+      "kind": "grenade",
+      "col": 16,
+      "row": 12
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
     },
     {
       "id": "b1",
       "kind": "barrel",
-      "col": 12,
+      "col": 11,
       "row": 6
     },
     {
       "id": "b2",
       "kind": "barrel",
-      "col": 22,
-      "row": 5
+      "col": 21,
+      "row": 6
+    },
+    {
+      "id": "bush_1_9",
+      "kind": "bush_small",
+      "col": 1,
+      "row": 9
+    },
+    {
+      "id": "bush_23_7",
+      "kind": "bush",
+      "col": 23,
+      "row": 7
+    },
+    {
+      "id": "bush_2_1",
+      "kind": "bush_small",
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "bush_1_1",
+      "kind": "bush",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "furn_12_4",
+      "kind": "table",
+      "col": 12,
+      "row": 4,
+      "angle": 12
+    },
+    {
+      "id": "furn_21_10",
+      "kind": "table_cloth",
+      "col": 21,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_5_9",
+      "kind": "chair",
+      "col": 5,
+      "row": 9,
+      "angle": 0
+    },
+    {
+      "id": "furn_19_6",
+      "kind": "chair_blue",
+      "col": 19,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_8_5",
+      "kind": "chair_orange",
+      "col": 8,
+      "row": 5,
+      "angle": 90
+    },
+    {
+      "id": "furn_8_9",
+      "kind": "sofa",
+      "col": 8,
+      "row": 9,
+      "angle": 12
+    },
+    {
+      "id": "furn_10_11",
+      "kind": "plant",
+      "col": 10,
+      "row": 11,
+      "angle": 12
+    },
+    {
+      "id": "furn_15_10",
+      "kind": "crate_small",
+      "col": 15,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_6_11",
+      "kind": "table",
+      "col": 6,
+      "row": 11,
+      "angle": 90
     }
   ],
-  "pickups": [
+  "decor": [
     {
-      "kind": "medkit",
-      "col": 10,
-      "row": 13
+      "tile": "debris_glass",
+      "col": 18,
+      "row": 14,
+      "size": 42,
+      "angle": 317.7835667756859
     },
     {
-      "kind": "ammo",
-      "col": 16,
-      "row": 2
+      "tile": "debris_wood",
+      "col": 24,
+      "row": 12,
+      "size": 42,
+      "angle": 261.45155915394633
     },
     {
-      "kind": "grenade",
-      "col": 16,
-      "row": 13
+      "tile": "debris_wood",
+      "col": 19,
+      "row": 14,
+      "size": 42,
+      "angle": 246.41455798969469
+    },
+    {
+      "tile": "rug_orange",
+      "col": 4,
+      "row": 7,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 4,
+      "row": 12,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_green",
+      "col": 6,
+      "row": 5,
+      "size": 92,
+      "angle": 15
     }
   ]
 }

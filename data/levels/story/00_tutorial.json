@@ -4,7 +4,7 @@
   "act": 0,
   "level_index": 0,
   "objective": "eliminate",
-  "theme": "industrial",
+  "theme": "house",
   "music": "calm",
   "combat_music": "combat",
   "par_time": 60,
@@ -17,42 +17,24 @@
     },
     {
       "speaker": "COMMANDER VEX",
-      "text": "Switch weapons with E/1-5, throw Grenades with G, Melee with V, and trigger Overclock with Q."
+      "text": "Use bushes, walls, and shiftable furniture for cover\u2014shove tables and crates to block fire!"
     },
     {
       "speaker": "COMMANDER VEX",
-      "text": "Your Echo replays your last 10 seconds to draw fire or hold switches. Clear the target dummies!"
+      "text": "Switch weapons (E/1-5), throw Grenades (G), Melee (V), and trigger Overclock (Q)."
     }
-  ],
-  "grid": [
-    "########################",
-    "#......................#",
-    "#......................#",
-    "#.......#..............#",
-    "#.......#..............#",
-    "#.......#......#.......#",
-    "#..............#.......#",
-    "#..............#.......#",
-    "#..............#.......#",
-    "#..............#.......#",
-    "#.......#......#.......#",
-    "#.......#..............#",
-    "#.......#..............#",
-    "#......................#",
-    "#......................#",
-    "########################"
   ],
   "player_spawns": [
     [
-      3,
+      2,
       8
     ],
     [
-      3,
+      2,
       6
     ],
     [
-      3,
+      2,
       10
     ],
     [
@@ -68,16 +50,16 @@
   ],
   "enemies": [
     {
-      "col": 12,
-      "row": 4,
+      "col": 9,
+      "row": 5,
       "personality": "coward",
       "weapon": "pistol",
       "sprite": "man_brown",
       "hp": 55
     },
     {
-      "col": 12,
-      "row": 11,
+      "col": 16,
+      "row": 5,
       "personality": "support",
       "weapon": "pistol",
       "sprite": "man_brown",
@@ -85,31 +67,11 @@
     },
     {
       "col": 19,
-      "row": 8,
+      "row": 11,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "hitman",
       "hp": 65
-    }
-  ],
-  "props": [
-    {
-      "id": "c1",
-      "kind": "crate",
-      "col": 6,
-      "row": 8
-    },
-    {
-      "id": "b1",
-      "kind": "barrel",
-      "col": 17,
-      "row": 6
-    },
-    {
-      "id": "b2",
-      "kind": "barrel",
-      "col": 17,
-      "row": 10
     }
   ],
   "pickups": [
@@ -121,12 +83,193 @@
     {
       "kind": "medkit",
       "col": 11,
-      "row": 8
+      "row": 11
     },
     {
       "kind": "overclock",
-      "col": 13,
-      "row": 8
+      "col": 15,
+      "row": 10
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 18,
+      "row": 6
+    },
+    {
+      "id": "bush_17_1",
+      "kind": "bush",
+      "col": 17,
+      "row": 1
+    },
+    {
+      "id": "bush_23_9",
+      "kind": "bush_small",
+      "col": 23,
+      "row": 9
+    },
+    {
+      "id": "bush_4_1",
+      "kind": "bush",
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "bush_11_1",
+      "kind": "bush",
+      "col": 11,
+      "row": 1
+    },
+    {
+      "id": "bush_2_14",
+      "kind": "bush",
+      "col": 2,
+      "row": 14
+    },
+    {
+      "id": "furn_10_10",
+      "kind": "table",
+      "col": 10,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_20_5",
+      "kind": "table_cloth",
+      "col": 20,
+      "row": 5,
+      "angle": 90
+    },
+    {
+      "id": "furn_9_4",
+      "kind": "chair",
+      "col": 9,
+      "row": 4,
+      "angle": -14
+    },
+    {
+      "id": "furn_5_11",
+      "kind": "chair_blue",
+      "col": 5,
+      "row": 11,
+      "angle": 0
+    },
+    {
+      "id": "furn_8_6",
+      "kind": "chair_orange",
+      "col": 8,
+      "row": 6,
+      "angle": 180
+    },
+    {
+      "id": "furn_7_8",
+      "kind": "sofa",
+      "col": 7,
+      "row": 8,
+      "angle": 180
+    },
+    {
+      "id": "furn_16_10",
+      "kind": "plant",
+      "col": 16,
+      "row": 10,
+      "angle": 180
+    },
+    {
+      "id": "furn_11_5",
+      "kind": "crate_small",
+      "col": 11,
+      "row": 5,
+      "angle": 12
+    },
+    {
+      "id": "furn_4_8",
+      "kind": "table",
+      "col": 4,
+      "row": 8,
+      "angle": 180
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_glass",
+      "col": 24,
+      "row": 4,
+      "size": 42,
+      "angle": 335.8510392999782
+    },
+    {
+      "tile": "debris_glass",
+      "col": 24,
+      "row": 14,
+      "size": 42,
+      "angle": 160.73145293471993
+    },
+    {
+      "tile": "debris_brick",
+      "col": 24,
+      "row": 7,
+      "size": 42,
+      "angle": 29.239495281610267
+    },
+    {
+      "tile": "rug_orange",
+      "col": 7,
+      "row": 8,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_green",
+      "col": 5,
+      "row": 11,
+      "size": 92,
+      "angle": 90
+    },
+    {
+      "tile": "rug_orange",
+      "col": 12,
+      "row": 11,
+      "size": 92,
+      "angle": -18
     }
   ]
 }

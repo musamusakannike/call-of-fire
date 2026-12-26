@@ -16,55 +16,37 @@
     },
     {
       "speaker": "COMMANDER VEX",
-      "text": "Everything you've learned\u2014Echoes, Overclock, Rockets. Take Inferno down!"
+      "text": "Everything you've learned\u2014Echoes, Overclock, Cover, Rockets. Take Inferno down!"
     }
-  ],
-  "grid": [
-    "##########################",
-    "#........................#",
-    "#........................#",
-    "#........................#",
-    "#.....##..........##.....#",
-    "#.....##..........##.....#",
-    "#........................#",
-    "#........................#",
-    "#........................#",
-    "#........................#",
-    "#.....##..........##.....#",
-    "#.....##..........##.....#",
-    "#........................#",
-    "#........................#",
-    "#........................#",
-    "##########################"
   ],
   "player_spawns": [
     [
-      3,
+      2,
       8
     ],
     [
-      3,
+      2,
       6
     ],
     [
-      3,
+      2,
       10
     ],
     [
-      4,
+      1,
       8
     ]
   ],
   "checkpoints": [
     [
-      3,
+      2,
       8
     ]
   ],
   "enemies": [
     {
       "col": 20,
-      "row": 2,
+      "row": 4,
       "personality": "sniper",
       "weapon": "rifle",
       "sprite": "robot",
@@ -72,7 +54,7 @@
     },
     {
       "col": 20,
-      "row": 13,
+      "row": 12,
       "personality": "rusher",
       "weapon": "shotgun",
       "sprite": "hitman",
@@ -80,64 +62,225 @@
     }
   ],
   "boss": {
-    "col": 21,
-    "row": 8,
+    "col": 20,
+    "row": 10,
     "name": "OVERLORD INFERNO",
     "hp": 920,
     "weapon": "rocket",
     "sprite": "robot"
   },
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 5,
+      "row": 4
+    },
+    {
+      "kind": "medkit",
+      "col": 5,
+      "row": 12
+    },
+    {
+      "kind": "ammo",
+      "col": 15,
+      "row": 5
+    },
+    {
+      "kind": "ammo",
+      "col": 15,
+      "row": 12
+    },
+    {
+      "kind": "overclock",
+      "col": 11,
+      "row": 8
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
   "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
     {
       "id": "b1",
       "kind": "barrel",
-      "col": 12,
-      "row": 4
+      "col": 11,
+      "row": 5
     },
     {
       "id": "b2",
       "kind": "barrel",
-      "col": 12,
-      "row": 11
+      "col": 17,
+      "row": 10
     },
     {
-      "id": "c1",
+      "id": "bush_6_1",
+      "kind": "bush_small",
+      "col": 6,
+      "row": 1
+    },
+    {
+      "id": "bush_21_1",
+      "kind": "bush",
+      "col": 21,
+      "row": 1
+    },
+    {
+      "id": "bush_22_14",
+      "kind": "bush",
+      "col": 22,
+      "row": 14
+    },
+    {
+      "id": "bush_23_10",
+      "kind": "bush",
+      "col": 23,
+      "row": 10
+    },
+    {
+      "id": "bush_23_1",
+      "kind": "bush",
+      "col": 23,
+      "row": 1
+    },
+    {
+      "id": "furn_21_10",
       "kind": "crate",
+      "col": 21,
+      "row": 10,
+      "angle": 90
+    },
+    {
+      "id": "furn_8_11",
+      "kind": "crate_small",
+      "col": 8,
+      "row": 11,
+      "angle": 90
+    },
+    {
+      "id": "furn_16_5",
+      "kind": "table_round",
+      "col": 16,
+      "row": 5,
+      "angle": 12
+    },
+    {
+      "id": "furn_11_11",
+      "kind": "chair_orange",
+      "col": 11,
+      "row": 11,
+      "angle": 90
+    },
+    {
+      "id": "furn_6_3",
+      "kind": "desk",
+      "col": 6,
+      "row": 3,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_7",
+      "kind": "barrel_metal",
+      "col": 6,
+      "row": 7,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_10",
+      "kind": "plant",
+      "col": 6,
+      "row": 10,
+      "angle": -14
+    },
+    {
+      "id": "furn_8_5",
+      "kind": "crate",
+      "col": 8,
+      "row": 5,
+      "angle": -14
+    },
+    {
+      "id": "furn_10_6",
+      "kind": "crate_small",
       "col": 10,
-      "row": 8
-    },
-    {
-      "id": "c2",
-      "kind": "crate",
-      "col": 15,
-      "row": 8
+      "row": 6,
+      "angle": 0
     }
   ],
-  "pickups": [
+  "decor": [
     {
-      "kind": "medkit",
-      "col": 4,
-      "row": 2
+      "tile": "debris_brick",
+      "col": 1,
+      "row": 1,
+      "size": 42,
+      "angle": 176.68108058445307
     },
     {
-      "kind": "medkit",
-      "col": 4,
-      "row": 13
+      "tile": "debris_glass",
+      "col": 16,
+      "row": 1,
+      "size": 42,
+      "angle": 215.2411692829488
     },
     {
-      "kind": "ammo",
-      "col": 13,
-      "row": 2
+      "tile": "debris_wood",
+      "col": 8,
+      "row": 1,
+      "size": 42,
+      "angle": 102.0910880823594
     },
     {
-      "kind": "ammo",
-      "col": 13,
-      "row": 13
+      "tile": "rug_green",
+      "col": 12,
+      "row": 10,
+      "size": 92,
+      "angle": -18
     },
     {
-      "kind": "overclock",
-      "col": 13,
-      "row": 8
+      "tile": "rug_orange",
+      "col": 5,
+      "row": 3,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 8,
+      "row": 12,
+      "size": 92,
+      "angle": 90
     }
   ]
 }

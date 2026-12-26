@@ -1,6 +1,6 @@
 {
   "id": "versus_lab",
-  "name": "BLACKOUT LAB",
+  "name": "BLACKOUT LAB HOUSE",
   "act": 0,
   "level_index": 0,
   "objective": "eliminate",
@@ -8,56 +8,38 @@
   "music": "calm",
   "combat_music": "combat",
   "arena_events": true,
-  "grid": [
-    "########################",
-    "#......................#",
-    "#......................#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#..........##..........#",
-    "#..........##..........#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#.....#..........#.....#",
-    "#......................#",
-    "#......................#",
-    "########################"
-  ],
   "player_spawns": [
     [
-      3,
+      2,
       8
     ],
     [
-      20,
+      23,
       8
     ],
     [
-      12,
-      3
+      10,
+      1
     ],
     [
-      12,
-      12
+      15,
+      14
     ]
   ],
   "goal_zone": [
-    12,
+    17,
     5,
     85
   ],
   "enemies": [
     {
       "col": 9,
-      "row": 4,
+      "row": 5,
       "personality": "ambusher",
       "weapon": "shotgun"
     },
     {
-      "col": 14,
+      "col": 18,
       "row": 11,
       "personality": "sniper",
       "weapon": "rifle"
@@ -69,47 +51,208 @@
       "weapon": "smg"
     },
     {
-      "col": 14,
-      "row": 4,
+      "col": 18,
+      "row": 5,
       "personality": "support",
       "weapon": "rifle"
-    }
-  ],
-  "props": [
-    {
-      "id": "b1",
-      "kind": "barrel",
-      "col": 9,
-      "row": 7
-    },
-    {
-      "id": "b2",
-      "kind": "barrel",
-      "col": 14,
-      "row": 8
-    },
-    {
-      "id": "t1",
-      "kind": "trap",
-      "col": 12,
-      "row": 10
     }
   ],
   "pickups": [
     {
       "kind": "medkit",
-      "col": 3,
+      "col": 2,
       "row": 3
     },
     {
       "kind": "medkit",
-      "col": 20,
+      "col": 23,
       "row": 12
     },
     {
       "kind": "grenade",
+      "col": 11,
+      "row": 8
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#LLLLLLLL#GGG",
+    "GGG#=========#LLLLLLLL=GGG",
+    "GGG|==========LLLLLLLL#GGG",
+    "GGG#=========#LLLLLLLL#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 10,
+      "row": 6
+    },
+    {
+      "id": "t1",
+      "kind": "trap",
+      "col": 17,
+      "row": 10
+    },
+    {
+      "id": "bush_1_6",
+      "kind": "bush",
+      "col": 1,
+      "row": 6
+    },
+    {
+      "id": "bush_20_1",
+      "kind": "bush",
+      "col": 20,
+      "row": 1
+    },
+    {
+      "id": "bush_24_14",
+      "kind": "bush_small",
+      "col": 24,
+      "row": 14
+    },
+    {
+      "id": "bush_2_12",
+      "kind": "bush_small",
+      "col": 2,
+      "row": 12
+    },
+    {
+      "id": "furn_8_7",
+      "kind": "desk",
+      "col": 8,
+      "row": 7,
+      "angle": 12
+    },
+    {
+      "id": "furn_6_5",
+      "kind": "chair_blue",
+      "col": 6,
+      "row": 5,
+      "angle": 12
+    },
+    {
+      "id": "furn_5_10",
+      "kind": "crate",
+      "col": 5,
+      "row": 10,
+      "angle": 0
+    },
+    {
+      "id": "furn_17_11",
+      "kind": "plant",
+      "col": 17,
+      "row": 11,
+      "angle": 12
+    },
+    {
+      "id": "furn_17_6",
+      "kind": "barrel_metal",
+      "col": 17,
+      "row": 6,
+      "angle": 90
+    },
+    {
+      "id": "furn_6_8",
+      "kind": "sofa_dark",
+      "col": 6,
+      "row": 8,
+      "angle": 12
+    },
+    {
+      "id": "furn_20_4",
+      "kind": "desk",
+      "col": 20,
+      "row": 4,
+      "angle": 0
+    },
+    {
+      "id": "furn_19_12",
+      "kind": "chair_blue",
+      "col": 19,
+      "row": 12,
+      "angle": -14
+    },
+    {
+      "id": "furn_10_10",
+      "kind": "crate",
+      "col": 10,
+      "row": 10,
+      "angle": 90
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_brick",
+      "col": 2,
+      "row": 5,
+      "size": 42,
+      "angle": 103.6501047813857
+    },
+    {
+      "tile": "debris_glass",
+      "col": 23,
+      "row": 1,
+      "size": 42,
+      "angle": 60.79254158335978
+    },
+    {
+      "tile": "debris_glass",
       "col": 12,
-      "row": 5
+      "row": 14,
+      "size": 42,
+      "angle": 243.8614855691705
+    },
+    {
+      "tile": "rug_green",
+      "col": 4,
+      "row": 7,
+      "size": 92,
+      "angle": 90
+    },
+    {
+      "tile": "rug_orange",
+      "col": 22,
+      "row": 6,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_orange",
+      "col": 5,
+      "row": 10,
+      "size": 92,
+      "angle": -18
     }
   ]
 }

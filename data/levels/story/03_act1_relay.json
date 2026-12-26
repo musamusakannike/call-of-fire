@@ -13,59 +13,41 @@
   "dialogue": [
     {
       "speaker": "COMMANDER VEX",
-      "text": "Stand inside the green Relay Zone for 22 seconds to finish the uplink!"
+      "text": "Hold the living-room Relay Zone for 22 seconds\u2014shove furniture into the doorways!"
     }
-  ],
-  "grid": [
-    "########################",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#.....##........##.....#",
-    "#.....##........##.....#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#.....##........##.....#",
-    "#.....##........##.....#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "########################"
   ],
   "player_spawns": [
     [
-      12,
+      8,
       8
     ],
     [
-      11,
+      7,
       8
     ],
     [
-      12,
+      8,
       7
     ],
     [
-      11,
+      7,
       7
     ]
   ],
   "goal_zone": [
-    12,
     8,
-    110
+    8,
+    108
   ],
   "checkpoints": [
     [
-      12,
+      8,
       8
     ]
   ],
   "enemies": [
     {
-      "col": 3,
+      "col": 2,
       "row": 3,
       "personality": "rusher",
       "weapon": "smg",
@@ -73,7 +55,7 @@
       "hp": 80
     },
     {
-      "col": 20,
+      "col": 23,
       "row": 3,
       "personality": "sniper",
       "weapon": "rifle",
@@ -81,7 +63,7 @@
       "hp": 80
     },
     {
-      "col": 3,
+      "col": 2,
       "row": 12,
       "personality": "ambusher",
       "weapon": "shotgun",
@@ -89,7 +71,7 @@
       "hp": 85
     },
     {
-      "col": 20,
+      "col": 23,
       "row": 12,
       "personality": "support",
       "weapon": "rifle",
@@ -97,34 +79,75 @@
       "hp": 80
     },
     {
-      "col": 12,
-      "row": 2,
+      "col": 16,
+      "row": 5,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "hitman",
       "hp": 80
     },
     {
-      "col": 12,
-      "row": 13,
+      "col": 17,
+      "row": 11,
       "personality": "rusher",
       "weapon": "shotgun",
       "sprite": "zombie",
       "hp": 85
     }
   ],
-  "props": [
+  "pickups": [
     {
-      "id": "c1",
-      "kind": "crate",
-      "col": 9,
-      "row": 8
+      "kind": "medkit",
+      "col": 6,
+      "row": 5
     },
     {
-      "id": "c2",
-      "kind": "crate",
+      "kind": "ammo",
+      "col": 10,
+      "row": 11
+    },
+    {
+      "kind": "overclock",
+      "col": 10,
+      "row": 5
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
       "col": 14,
-      "row": 8
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
     },
     {
       "id": "b1",
@@ -136,24 +159,138 @@
       "id": "b2",
       "kind": "barrel",
       "col": 18,
+      "row": 9
+    },
+    {
+      "id": "bush_5_14",
+      "kind": "bush_small",
+      "col": 5,
+      "row": 14
+    },
+    {
+      "id": "bush_15_14",
+      "kind": "bush_small",
+      "col": 15,
+      "row": 14
+    },
+    {
+      "id": "bush_8_14",
+      "kind": "bush",
+      "col": 8,
+      "row": 14
+    },
+    {
+      "id": "bush_24_8",
+      "kind": "bush",
+      "col": 24,
       "row": 8
+    },
+    {
+      "id": "furn_20_10",
+      "kind": "table",
+      "col": 20,
+      "row": 10,
+      "angle": -14
+    },
+    {
+      "id": "furn_5_5",
+      "kind": "table_cloth",
+      "col": 5,
+      "row": 5,
+      "angle": 180
+    },
+    {
+      "id": "furn_15_10",
+      "kind": "chair",
+      "col": 15,
+      "row": 10,
+      "angle": 12
+    },
+    {
+      "id": "furn_16_7",
+      "kind": "chair_blue",
+      "col": 16,
+      "row": 7,
+      "angle": -14
+    },
+    {
+      "id": "furn_20_5",
+      "kind": "chair_orange",
+      "col": 20,
+      "row": 5,
+      "angle": 180
+    },
+    {
+      "id": "furn_11_8",
+      "kind": "sofa",
+      "col": 11,
+      "row": 8,
+      "angle": 0
+    },
+    {
+      "id": "furn_4_8",
+      "kind": "plant",
+      "col": 4,
+      "row": 8,
+      "angle": 180
+    },
+    {
+      "id": "furn_10_10",
+      "kind": "crate_small",
+      "col": 10,
+      "row": 10,
+      "angle": -14
+    },
+    {
+      "id": "furn_6_11",
+      "kind": "table",
+      "col": 6,
+      "row": 11,
+      "angle": 12
     }
   ],
-  "pickups": [
+  "decor": [
     {
-      "kind": "medkit",
-      "col": 12,
-      "row": 5
+      "tile": "debris_glass",
+      "col": 24,
+      "row": 9,
+      "size": 42,
+      "angle": 302.2705028580508
     },
     {
-      "kind": "ammo",
-      "col": 12,
-      "row": 10
+      "tile": "debris_glass",
+      "col": 21,
+      "row": 1,
+      "size": 42,
+      "angle": 227.33618399532918
     },
     {
-      "kind": "overclock",
-      "col": 9,
-      "row": 6
+      "tile": "debris_glass",
+      "col": 1,
+      "row": 13,
+      "size": 42,
+      "angle": 264.12744020485485
+    },
+    {
+      "tile": "rug_orange",
+      "col": 12,
+      "row": 6,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 10,
+      "row": 7,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_green",
+      "col": 12,
+      "row": 5,
+      "size": 92,
+      "angle": 0
     }
   ]
 }

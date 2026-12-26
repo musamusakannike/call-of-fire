@@ -17,67 +17,49 @@
     },
     {
       "speaker": "COMMANDER VEX",
-      "text": "Stand on the switch, wait for your Echo to replicate your position, then dash through the open gate!"
+      "text": "Stand on the switch, let your Echo hold it, then dash through the open gate!"
     }
-  ],
-  "grid": [
-    "##########################",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#.....#......#",
-    "#...........#.....#......#",
-    "#...........#.....#......#",
-    "#.................#......#",
-    "#.................#......#",
-    "#...........#.....#......#",
-    "#...........#.....#......#",
-    "#...........#.....#......#",
-    "#...........#............#",
-    "#...........#............#",
-    "#...........#............#",
-    "##########################"
   ],
   "player_spawns": [
     [
-      3,
+      2,
       8
     ],
     [
-      3,
+      2,
       6
     ],
     [
-      3,
+      2,
       10
     ],
     [
-      4,
+      1,
       8
     ]
   ],
   "goal_zone": [
-    23,
+    20,
     8,
     80
   ],
   "checkpoints": [
     [
-      14,
+      15,
       8
     ]
   ],
   "enemies": [
     {
       "col": 9,
-      "row": 3,
+      "row": 4,
       "personality": "ambusher",
       "weapon": "shotgun",
       "sprite": "robot",
       "hp": 80
     },
     {
-      "col": 15,
+      "col": 16,
       "row": 4,
       "personality": "sniper",
       "weapon": "rifle",
@@ -85,15 +67,15 @@
       "hp": 80
     },
     {
-      "col": 15,
-      "row": 12,
+      "col": 16,
+      "row": 11,
       "personality": "rusher",
       "weapon": "smg",
       "sprite": "man_brown",
       "hp": 85
     },
     {
-      "col": 22,
+      "col": 20,
       "row": 5,
       "personality": "support",
       "weapon": "rifle",
@@ -101,45 +83,194 @@
       "hp": 90
     }
   ],
+  "pickups": [
+    {
+      "kind": "medkit",
+      "col": 6,
+      "row": 11
+    },
+    {
+      "kind": "ammo",
+      "col": 17,
+      "row": 11
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG####################GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|=========|TTTTTTTT|GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#==========TTTTTTTT#GGG",
+    "GDD==========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========|TTTTTTTT#GGG",
+    "GGG|=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG####################GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
   "props": [
     {
       "id": "sw1",
       "kind": "switch",
-      "col": 8,
+      "col": 9,
       "row": 8,
       "target_id": "gate1"
     },
     {
       "id": "gate1",
       "kind": "door",
-      "col": 12,
+      "col": 13,
       "row": 7,
       "locked_by": "sw1",
       "orientation": "v"
     },
     {
-      "id": "c1",
-      "kind": "crate",
-      "col": 15,
-      "row": 8
-    },
-    {
       "id": "b1",
       "kind": "barrel",
-      "col": 20,
+      "col": 18,
       "row": 8
-    }
-  ],
-  "pickups": [
-    {
-      "kind": "medkit",
-      "col": 6,
-      "row": 13
     },
     {
-      "kind": "ammo",
+      "id": "bush_23_6",
+      "kind": "bush_small",
+      "col": 23,
+      "row": 6
+    },
+    {
+      "id": "bush_1_1",
+      "kind": "bush",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "bush_20_14",
+      "kind": "bush",
+      "col": 20,
+      "row": 14
+    },
+    {
+      "id": "bush_23_1",
+      "kind": "bush_small",
+      "col": 23,
+      "row": 1
+    },
+    {
+      "id": "bush_2_1",
+      "kind": "bush_small",
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "furn_7_8",
+      "kind": "desk",
+      "col": 7,
+      "row": 8,
+      "angle": -14
+    },
+    {
+      "id": "furn_8_10",
+      "kind": "chair_blue",
+      "col": 8,
+      "row": 10,
+      "angle": 90
+    },
+    {
+      "id": "furn_10_5",
+      "kind": "crate",
+      "col": 10,
+      "row": 5,
+      "angle": -14
+    },
+    {
+      "id": "furn_11_7",
+      "kind": "plant",
+      "col": 11,
+      "row": 7,
+      "angle": 12
+    },
+    {
+      "id": "furn_16_9",
+      "kind": "barrel_metal",
       "col": 16,
-      "row": 13
+      "row": 9,
+      "angle": 90
+    },
+    {
+      "id": "furn_18_11",
+      "kind": "sofa_dark",
+      "col": 18,
+      "row": 11,
+      "angle": 12
+    },
+    {
+      "id": "furn_18_6",
+      "kind": "desk",
+      "col": 18,
+      "row": 6,
+      "angle": 90
+    },
+    {
+      "id": "furn_7_5",
+      "kind": "chair_blue",
+      "col": 7,
+      "row": 5,
+      "angle": -14
+    },
+    {
+      "id": "furn_20_7",
+      "kind": "crate",
+      "col": 20,
+      "row": 7,
+      "angle": 0
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_glass",
+      "col": 1,
+      "row": 4,
+      "size": 42,
+      "angle": 262.302355761055
+    },
+    {
+      "tile": "debris_glass",
+      "col": 19,
+      "row": 14,
+      "size": 42,
+      "angle": 327.67711979466344
+    },
+    {
+      "tile": "debris_brick",
+      "col": 1,
+      "row": 7,
+      "size": 42,
+      "angle": 77.72001534213209
+    },
+    {
+      "tile": "rug_green",
+      "col": 5,
+      "row": 3,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_orange",
+      "col": 6,
+      "row": 12,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_orange",
+      "col": 10,
+      "row": 6,
+      "size": 92,
+      "angle": -18
     }
   ]
 }

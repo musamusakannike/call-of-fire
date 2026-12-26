@@ -1,121 +1,265 @@
 {
   "id": "endless_crucible",
-  "name": "ENDLESS CRUCIBLE",
+  "name": "ENDLESS SAFEHOUSE",
   "act": 0,
   "level_index": 0,
   "objective": "eliminate",
-  "theme": "industrial",
+  "theme": "house",
   "music": "endless",
   "combat_music": "endless",
   "arena_events": true,
-  "grid": [
-    "############################",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "#.....##.....##.....##.....#",
-    "#.....##............##.....#",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "#.....##............##.....#",
-    "#.....##.....##.....##.....#",
-    "#..........................#",
-    "#..........................#",
-    "#..........................#",
-    "############################"
-  ],
   "player_spawns": [
     [
-      14,
+      9,
       9
     ],
     [
-      13,
+      8,
       9
     ],
     [
-      14,
+      9,
       8
     ],
     [
-      13,
+      8,
       8
     ]
   ],
   "enemies": [],
-  "props": [
+  "pickups": [
     {
-      "id": "c1",
-      "kind": "crate",
-      "col": 10,
+      "kind": "medkit",
+      "col": 2,
       "row": 9
     },
     {
-      "id": "c2",
-      "kind": "crate",
-      "col": 17,
+      "kind": "medkit",
+      "col": 25,
       "row": 9
+    },
+    {
+      "kind": "ammo",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "kind": "ammo",
+      "col": 18,
+      "row": 13
+    },
+    {
+      "kind": "overclock",
+      "col": 19,
+      "row": 6
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=#########-########GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG|===========TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GGG#==========#TTTTTTTTT=DDG",
+    "GGG#==========#TTTTTTTTT#GGG",
+    "GDD===========###=######|GGG",
+    "GGG===========#CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC=GGG",
+    "GGG#==========#CCCCCCCCC#GGG",
+    "GGG|===========CCCCCCCCC#GGG",
+    "GGG#==========#CCCCCCCCC#GGG",
+    "GGG###-##############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 17,
+      "row": 3
     },
     {
       "id": "b1",
       "kind": "barrel",
-      "col": 10,
-      "row": 6
+      "col": 11,
+      "row": 7
     },
     {
       "id": "b2",
       "kind": "barrel",
-      "col": 17,
-      "row": 11
+      "col": 19,
+      "row": 12
     },
     {
       "id": "b3",
       "kind": "barrel",
-      "col": 17,
+      "col": 21,
       "row": 6
-    },
-    {
-      "id": "b4",
-      "kind": "barrel",
-      "col": 10,
-      "row": 11
     },
     {
       "id": "t1",
       "kind": "trap",
-      "col": 14,
+      "col": 12,
+      "row": 12
+    },
+    {
+      "id": "bush_1_6",
+      "kind": "bush",
+      "col": 1,
       "row": 6
-    }
-  ],
-  "pickups": [
-    {
-      "kind": "medkit",
-      "col": 4,
-      "row": 9
     },
     {
-      "kind": "medkit",
-      "col": 23,
-      "row": 9
+      "id": "bush_11_16",
+      "kind": "bush",
+      "col": 11,
+      "row": 16
     },
     {
-      "kind": "ammo",
-      "col": 14,
+      "id": "bush_25_2",
+      "kind": "bush_small",
+      "col": 25,
       "row": 2
     },
     {
-      "kind": "ammo",
-      "col": 14,
-      "row": 15
+      "id": "bush_5_16",
+      "kind": "bush",
+      "col": 5,
+      "row": 16
     },
     {
-      "kind": "overclock",
-      "col": 14,
-      "row": 11
+      "id": "bush_1_7",
+      "kind": "bush",
+      "col": 1,
+      "row": 7
+    },
+    {
+      "id": "furn_7_13",
+      "kind": "table",
+      "col": 7,
+      "row": 13,
+      "angle": 180
+    },
+    {
+      "id": "furn_22_6",
+      "kind": "table_cloth",
+      "col": 22,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_4",
+      "kind": "chair",
+      "col": 6,
+      "row": 4,
+      "angle": 0
+    },
+    {
+      "id": "furn_10_7",
+      "kind": "chair_blue",
+      "col": 10,
+      "row": 7,
+      "angle": 0
+    },
+    {
+      "id": "furn_12_9",
+      "kind": "chair_orange",
+      "col": 12,
+      "row": 9,
+      "angle": 0
+    },
+    {
+      "id": "furn_5_11",
+      "kind": "sofa",
+      "col": 5,
+      "row": 11,
+      "angle": -14
+    },
+    {
+      "id": "furn_21_12",
+      "kind": "plant",
+      "col": 21,
+      "row": 12,
+      "angle": 0
+    },
+    {
+      "id": "furn_11_12",
+      "kind": "crate_small",
+      "col": 11,
+      "row": 12,
+      "angle": 0
+    },
+    {
+      "id": "furn_9_10",
+      "kind": "table",
+      "col": 9,
+      "row": 10,
+      "angle": 180
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_brick",
+      "col": 8,
+      "row": 1,
+      "size": 42,
+      "angle": 78.14284772502612
+    },
+    {
+      "tile": "debris_glass",
+      "col": 26,
+      "row": 9,
+      "size": 42,
+      "angle": 38.277640356319694
+    },
+    {
+      "tile": "debris_brick",
+      "col": 12,
+      "row": 16,
+      "size": 42,
+      "angle": 200.59856811077088
+    },
+    {
+      "tile": "debris_brick",
+      "col": 1,
+      "row": 4,
+      "size": 42,
+      "angle": 40.74921409212799
+    },
+    {
+      "tile": "rug_green",
+      "col": 10,
+      "row": 4,
+      "size": 92,
+      "angle": 90
+    },
+    {
+      "tile": "rug_green",
+      "col": 4,
+      "row": 14,
+      "size": 92,
+      "angle": -18
+    },
+    {
+      "tile": "rug_green",
+      "col": 6,
+      "row": 8,
+      "size": 92,
+      "angle": 0
     }
   ]
 }

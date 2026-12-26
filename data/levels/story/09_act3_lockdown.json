@@ -13,59 +13,41 @@
   "dialogue": [
     {
       "speaker": "COMMANDER VEX",
-      "text": "Act 3: The Crucible Foundry. Override the blast doors by holding the central console!"
+      "text": "Act 3: The Crucible Foundry. Override the blast doors by holding the main hall!"
     }
-  ],
-  "grid": [
-    "########################",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#....##..........##....#",
-    "#....##..........##....#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "#....##..........##....#",
-    "#....##..........##....#",
-    "#......................#",
-    "#......................#",
-    "#......................#",
-    "########################"
   ],
   "player_spawns": [
     [
-      12,
+      8,
       8
     ],
     [
-      11,
+      7,
       8
     ],
     [
-      12,
+      8,
       7
     ],
     [
-      11,
+      7,
       7
     ]
   ],
   "goal_zone": [
-    12,
     8,
-    115
+    8,
+    110
   ],
   "checkpoints": [
     [
-      12,
+      8,
       8
     ]
   ],
   "enemies": [
     {
-      "col": 3,
+      "col": 2,
       "row": 3,
       "personality": "rusher",
       "weapon": "shotgun",
@@ -73,7 +55,7 @@
       "hp": 95
     },
     {
-      "col": 20,
+      "col": 23,
       "row": 3,
       "personality": "sniper",
       "weapon": "rifle",
@@ -81,7 +63,7 @@
       "hp": 95
     },
     {
-      "col": 3,
+      "col": 2,
       "row": 12,
       "personality": "ambusher",
       "weapon": "smg",
@@ -89,7 +71,7 @@
       "hp": 95
     },
     {
-      "col": 20,
+      "col": 23,
       "row": 12,
       "personality": "support",
       "weapon": "rocket",
@@ -97,63 +79,218 @@
       "hp": 105
     },
     {
-      "col": 12,
-      "row": 2,
+      "col": 17,
+      "row": 5,
       "personality": "rusher",
       "weapon": "rifle",
       "sprite": "man_brown",
       "hp": 95
     },
     {
-      "col": 12,
-      "row": 13,
+      "col": 17,
+      "row": 11,
       "personality": "rusher",
       "weapon": "shotgun",
       "sprite": "zombie",
       "hp": 100
     }
   ],
-  "props": [
-    {
-      "id": "c1",
-      "kind": "crate",
-      "col": 9,
-      "row": 8
-    },
-    {
-      "id": "c2",
-      "kind": "crate",
-      "col": 14,
-      "row": 8
-    },
-    {
-      "id": "b1",
-      "kind": "barrel",
-      "col": 7,
-      "row": 8
-    },
-    {
-      "id": "b2",
-      "kind": "barrel",
-      "col": 16,
-      "row": 8
-    }
-  ],
   "pickups": [
     {
       "kind": "medkit",
-      "col": 12,
-      "row": 4
+      "col": 6,
+      "row": 5
     },
     {
       "kind": "ammo",
-      "col": 12,
+      "col": 10,
       "row": 11
     },
     {
       "kind": "grenade",
+      "col": 11,
+      "row": 5
+    }
+  ],
+  "grid": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGG###=########-#######GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG|==========TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GGG#=========#TTTTTTTT=DDG",
+    "GGG#=========#TTTTTTTT#GGG",
+    "GDD==========###=#####|GGG",
+    "GGG==========#CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC=GGG",
+    "GGG|==========CCCCCCCC#GGG",
+    "GGG#=========#CCCCCCCC#GGG",
+    "GGG###-############=###GGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "props": [
+    {
+      "id": "k_stove",
+      "kind": "kitchen_stove",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "id": "k_sink",
+      "kind": "kitchen_sink",
+      "col": 15,
+      "row": 3
+    },
+    {
+      "id": "k_cnt",
+      "kind": "kitchen_counter",
+      "col": 16,
+      "row": 3
+    },
+    {
+      "id": "b1",
+      "kind": "barrel",
+      "col": 6,
+      "row": 10
+    },
+    {
+      "id": "b2",
+      "kind": "barrel",
+      "col": 19,
+      "row": 9
+    },
+    {
+      "id": "bush_21_1",
+      "kind": "bush",
+      "col": 21,
+      "row": 1
+    },
+    {
+      "id": "bush_3_1",
+      "kind": "bush",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "bush_23_9",
+      "kind": "bush",
+      "col": 23,
+      "row": 9
+    },
+    {
+      "id": "bush_8_1",
+      "kind": "bush",
       "col": 8,
-      "row": 12
+      "row": 1
+    },
+    {
+      "id": "furn_9_10",
+      "kind": "crate",
+      "col": 9,
+      "row": 10,
+      "angle": 0
+    },
+    {
+      "id": "furn_16_5",
+      "kind": "crate_small",
+      "col": 16,
+      "row": 5,
+      "angle": 12
+    },
+    {
+      "id": "furn_10_8",
+      "kind": "table_round",
+      "col": 10,
+      "row": 8,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_6",
+      "kind": "chair_orange",
+      "col": 6,
+      "row": 6,
+      "angle": 0
+    },
+    {
+      "id": "furn_6_11",
+      "kind": "desk",
+      "col": 6,
+      "row": 11,
+      "angle": 0
+    },
+    {
+      "id": "furn_8_5",
+      "kind": "barrel_metal",
+      "col": 8,
+      "row": 5,
+      "angle": 90
+    },
+    {
+      "id": "furn_14_4",
+      "kind": "plant",
+      "col": 14,
+      "row": 4,
+      "angle": 12
+    },
+    {
+      "id": "furn_11_4",
+      "kind": "crate",
+      "col": 11,
+      "row": 4,
+      "angle": 0
+    },
+    {
+      "id": "furn_21_10",
+      "kind": "crate_small",
+      "col": 21,
+      "row": 10,
+      "angle": -14
+    }
+  ],
+  "decor": [
+    {
+      "tile": "debris_glass",
+      "col": 2,
+      "row": 11,
+      "size": 42,
+      "angle": 53.598007816962166
+    },
+    {
+      "tile": "debris_brick",
+      "col": 4,
+      "row": 1,
+      "size": 42,
+      "angle": 218.22208110707638
+    },
+    {
+      "tile": "debris_glass",
+      "col": 23,
+      "row": 7,
+      "size": 42,
+      "angle": 352.12163784834195
+    },
+    {
+      "tile": "rug_orange",
+      "col": 6,
+      "row": 3,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_green",
+      "col": 5,
+      "row": 5,
+      "size": 92,
+      "angle": 15
+    },
+    {
+      "tile": "rug_orange",
+      "col": 19,
+      "row": 13,
+      "size": 92,
+      "angle": 90
     }
   ]
 }

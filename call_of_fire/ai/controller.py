@@ -163,13 +163,12 @@ class BotController:
             self.move_x, self.move_y = self._unstuck_dir
             return
 
-        # Dodge incoming projectiles
-        if a.dash_cooldown <= 0.0 and random.random() < self.diff["dodge_chance"] * dt * 2.5:
+        # Dodge incoming projectiles (amortized with do_heavy)
+        if do_heavy and a.dash_cooldown <= 0.0 and random.random() < self.diff["dodge_chance"] * dt * 8.0:
             for proj in projectiles:
                 if not proj.alive or proj.team == a.team:
                     continue
-                if math.hypot(proj.x - a.x, proj.y - a.y) < 130.0:
-                    # Dash perpendicular to projectile velocity
+                if abs(proj.x - a.x) < 130.0 and abs(proj.y - a.y) < 130.0:
                     pmag = math.hypot(proj.vx, proj.vy) or 1.0
                     self.move_x = -proj.vy / pmag * self.flank_side
                     self.move_y = proj.vx / pmag * self.flank_side
